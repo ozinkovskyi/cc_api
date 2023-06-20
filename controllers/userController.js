@@ -1,0 +1,51 @@
+const ApiError = require('../error/ApiError')
+const UserService = require('../services/userService')
+const { validationResult } = require('express-validator')
+
+class UserController {
+  async registration(req, res, next) {
+    try {
+      const errors = validationResult(req)
+      if (!errors.isEmpty()) {
+        return next(ApiError.badRequest('validation error', errors.array()))
+      }
+
+      const { email, password } = req.body
+      const userData = await UserService.registration(email, password)
+      res.cookie('refreshToken', userData.refreshToken, {
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+        httpOnly: true,
+      })
+      return res.json(userData)
+    } catch (e) {
+      console.log(e)
+      next(e)
+    }
+  }
+
+  login(req, res, next) {}
+
+  logout(req, res, next) {}
+
+  async activate(req, res, next) {
+    try {
+      const activationLink = req.params.link
+      await UserService.activate(activationLink)
+      return res.redirect(process.env.CLIENT_URL)
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  refresh(req, res, next) {}
+
+  auth(req, res, next) {
+    const { id } = req.query
+    if (!id) {
+      return next(ApiError.badRequest('id does not exist'))
+    }
+    res.json(id)
+  }
+}
+
+module.exports = new UserController()
