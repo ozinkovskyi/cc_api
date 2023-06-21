@@ -55,6 +55,27 @@ class UserService {
     return await tokenService.removeToken(refreshToken)
   }
 
+  async refresh(refreshToken) {
+    if (!refreshToken) {
+      throw ApiError.unauthorizedError()
+    }
+    const userData = tokenService.validateToken(refreshToken)
+    const tokenFromDb = await tokenService.findToken(refreshToken)
+    if (!userData || !tokenFromDb) {
+      throw ApiError.unauthorizedError()
+    }
+
+    const user = await User.findByPk(userData.id)
+    const userDto = new UserDto(user)
+    const tokens = tokenService.generateTokens({ ...userDto })
+
+    await tokenService.saveToken(userDto.id.tokens.refreshToken)
+    return {
+      ...tokens,
+      user: userDto,
+    }
+  }
+
   async activate(activationLink) {
     const user = await User.findOne({ where: { activationLink } })
     if (!user) {
@@ -70,6 +91,11 @@ class UserService {
       return next(ApiError.badRequest('id does not exist'))
     }
     res.json(id)
+  }
+
+  //test
+  async getAllUsers() {
+    return await User.findAll()
   }
 }
 

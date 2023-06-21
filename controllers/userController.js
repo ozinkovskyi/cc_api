@@ -58,14 +58,36 @@ class UserController {
     }
   }
 
-  refresh(req, res, next) {}
+  async refresh(req, res, next) {
+    try {
+      const { refreshToken } = req.cookies
+      const userData = await UserService.refresh(refreshToken)
+      res.cookie('refreshToken', userData.refreshToken, {
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+        httponly: true,
+      })
+      return res.json(userData)
+    } catch (e) {
+      next(e)
+    }
+  }
 
-  auth(req, res, next) {
+  async auth(req, res, next) {
     const { id } = req.query
     if (!id) {
       return next(ApiError.badRequest('id does not exist'))
     }
     res.json(id)
+  }
+
+  async getUsers(req, res, next) {
+    try {
+      const users = await UserService.getAllUsers()
+      console.log(users, 'users<<<<<<<<<<<')
+      return res.json(users)
+    } catch (e) {
+      next(e)
+    }
   }
 }
 

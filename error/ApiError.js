@@ -6,7 +6,7 @@ class ApiError extends Error {
     this.errors = errors
   }
 
-  static unauthorizedError(message, errors = []) {
+  static unauthorizedError(message = 'User does not authorized', errors = []) {
     return new ApiError(401, message, errors)
   }
 

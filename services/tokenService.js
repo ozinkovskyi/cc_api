@@ -16,6 +16,14 @@ class TokenService {
     }
   }
 
+  validateToken(token) {
+    try {
+      return jwt.verify(token, process.env.JWT_ACCESS_KEY)
+    } catch (e) {
+      return null
+    }
+  }
+
   async saveToken(userId, refreshToken) {
     const tokenData = await Token.findOne({ where: { user_id: userId } })
     if (tokenData) {
@@ -31,6 +39,14 @@ class TokenService {
 
   async removeToken(refreshToken) {
     return await Token.destroy({
+      where: {
+        refreshToken,
+      },
+    })
+  }
+
+  async findToken(refreshToken) {
+    return await Token.findOne({
       where: {
         refreshToken,
       },
