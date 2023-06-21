@@ -28,6 +28,14 @@ class TokenService {
     })
     return token
   }
+
+  async removeToken(refreshToken) {
+    return await Token.destroy({
+      where: {
+        refreshToken,
+      },
+    })
+  }
 }
 
 module.exports = new TokenService()

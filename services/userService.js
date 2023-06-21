@@ -32,9 +32,28 @@ class UserService {
     }
   }
 
-  login(req, res) {}
+  async login(email, password) {
+    const user = await User.findOne({ where: { email } })
+    if (!user) {
+      throw ApiError.badRequest('User does not exist')
+    }
+    const isPassEquals = await bcrypt.compare(password, user.password)
+    if (!isPassEquals) {
+      throw ApiError.badRequest('User does not exist')
+    }
 
-  logout(req, res) {}
+    const userDto = new UserDto(user)
+    const tokens = tokenService.generateTokens({ ...userDto })
+    await tokenService.saveToken(userDto.id, tokens.refreshToken)
+    return {
+      ...tokens,
+      user: userDto,
+    }
+  }
+
+  async logout(refreshToken) {
+    return await tokenService.removeToken(refreshToken)
+  }
 
   async activate(activationLink) {
     const user = await User.findOne({ where: { activationLink } })
@@ -45,7 +64,7 @@ class UserService {
     await user.save()
   }
 
-  auth(req, res, next) {
+  async auth(req, res, next) {
     const { id } = req.query
     if (!id) {
       return next(ApiError.badRequest('id does not exist'))
