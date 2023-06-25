@@ -4,6 +4,7 @@ const profileRouter = require('./profileRouter')
 const conversationRouter = require('./conversationRouter')
 const messageRouter = require('./messageRouter')
 const { body } = require('express-validator')
+const authMiddleware = require('../middleware/authMiddleware')
 
 const router = new Router()
 
@@ -15,7 +16,7 @@ router.use(
   userRouter
 )
 router.use('/profile', profileRouter)
-router.use('/conversation', conversationRouter)
+router.use('/conversation', authMiddleware, conversationRouter)
 router.use('/message', messageRouter)
 
 module.exports = router

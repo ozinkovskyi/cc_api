@@ -2,39 +2,48 @@ const { Conversation } = require('../models/models')
 const ApiError = require('../error/ApiError')
 
 class ConversationService {
-  async create(id, user_id, interlocutor) {
+  async create(user_id, interlocutor) {
     const existingConversation = await Conversation.findOne({
-      where: { id },
+      where: {
+        user_id,
+        interlocutor,
+      },
     })
     if (existingConversation) {
       throw ApiError.badRequest(`Conversation already exists`)
     }
-    const conversation = await Conversation.create({
+    return await Conversation.create({
       user_id,
       interlocutor,
     })
-
-    return conversation
   }
 
-  async getAllConversations() {
-    return await Conversation.findAll()
+  async getAllConversations(user_id) {
+    return await Conversation.findAll({
+      where: {
+        user_id,
+      },
+    })
   }
 
-  async getOne(id) {
-    if (!id) {
-      throw new Error('bad request: id doesnt exist')
+  async delete(id, user_id) {
+    const conversation = await Conversation.findOne({
+      where: {
+        id,
+        user_id,
+      },
+    })
+
+    if (!conversation) {
+      throw new Error(
+        "bad request: conversation doesn't exist or you don't have permission to delete it"
+      )
     }
-    return await Conversation.findByPk(id)
-  }
 
-  async delete(id) {
-    if (!id) {
-      throw new Error('bad request: id doesnt exist')
-    }
     return await Conversation.destroy({
       where: {
         id,
+        user_id,
       },
     })
   }

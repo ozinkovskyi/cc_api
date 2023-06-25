@@ -3,9 +3,10 @@ const ConversationService = require('../services/ConversationService')
 class ConversationController {
   async create(req, res, next) {
     try {
-      const { id, user_id, interlocutor } = req.body
+      const { interlocutor } = req.body
+      const user_id = req.user.id
+
       const conversation = await ConversationService.create(
-        id,
         user_id,
         interlocutor
       )
@@ -17,7 +18,10 @@ class ConversationController {
 
   async getAll(req, res, next) {
     try {
-      const conversations = await ConversationService.getAllConversations()
+      const { id: user_id } = req.user
+      const conversations = await ConversationService.getAllConversations(
+        user_id
+      )
       return res.json(conversations)
     } catch (e) {
       next(e)
@@ -26,8 +30,9 @@ class ConversationController {
 
   async delete(req, res, next) {
     try {
-      const { id } = req.params
-      await ConversationService.delete(id)
+      const { id: user_id } = req.user
+      const { id } = req.body
+      await ConversationService.delete(id, user_id)
       return res.json({ message: 'Conversation deleted successfully' })
     } catch (e) {
       next(e)
