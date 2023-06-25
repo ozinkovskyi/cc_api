@@ -3,7 +3,7 @@ const router = new Router()
 const ConversationController = require('../controllers/conversationController')
 
 router.post('/', ConversationController.create)
-router.get('/', ConversationController.get)
+router.get('/', ConversationController.getAll)
 router.delete('/', ConversationController.delete)
 
 module.exports = router

@@ -39,6 +39,7 @@ const Profile = sequelize.define('profile', {
 const Conversation = sequelize.define('conversation', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
   user_id: { type: DataTypes.INTEGER, allowNull: false },
+  interlocutor: { type: DataTypes.STRING, allowNull: false },
 })
 
 const Message = sequelize.define('message', {
