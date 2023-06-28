@@ -17,6 +17,6 @@ router.use(
 )
 router.use('/profile', profileRouter)
 router.use('/conversation', authMiddleware, conversationRouter)
-router.use('/message', messageRouter)
+router.use('/message', authMiddleware, messageRouter)
 
 module.exports = router
