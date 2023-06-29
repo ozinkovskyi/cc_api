@@ -64,7 +64,7 @@ class UserController {
       const userData = await UserService.refresh(refreshToken)
       res.cookie('refreshToken', userData.refreshToken, {
         maxAge: 30 * 24 * 60 * 60 * 1000,
-        httponly: true,
+        httpOnly: true,
       })
       return res.json(userData)
     } catch (e) {
@@ -78,16 +78,6 @@ class UserController {
       return next(ApiError.badRequest('id does not exist'))
     }
     res.json(id)
-  }
-
-  async getUsers(req, res, next) {
-    try {
-      const users = await UserService.getAllUsers()
-      console.log(users, 'users<<<<<<<<<<<')
-      return res.json(users)
-    } catch (e) {
-      next(e)
-    }
   }
 }
 

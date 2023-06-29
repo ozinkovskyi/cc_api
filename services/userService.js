@@ -69,7 +69,7 @@ class UserService {
     const userDto = new UserDto(user)
     const tokens = tokenService.generateTokens({ ...userDto })
 
-    await tokenService.saveToken(userDto.id.tokens.refreshToken)
+    await tokenService.saveToken(userDto.id, tokens.refreshToken)
     return {
       ...tokens,
       user: userDto,
@@ -91,11 +91,6 @@ class UserService {
       return next(ApiError.badRequest('id does not exist'))
     }
     res.json(id)
-  }
-
-  //test
-  async getAllUsers() {
-    return await User.findAll()
   }
 }
 
