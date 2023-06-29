@@ -7,6 +7,16 @@ const tokenService = require('./tokenService')
 const UserDto = require('../dto/userDto')
 
 class UserService {
+  async generateToken(user) {
+    const userDto = new UserDto(user)
+    const tokens = tokenService.generateTokens({ ...userDto })
+    await tokenService.saveToken(userDto.id, tokens.refreshToken)
+    return {
+      ...tokens,
+      user: userDto,
+    }
+  }
+
   async registration(email, password) {
     const existingUser = await User.findOne({ where: { email } })
     if (existingUser) {
@@ -23,13 +33,7 @@ class UserService {
       email,
       `${process.env.API_URL}/api/activate/${activationLink}`
     )
-    const userDto = new UserDto(user)
-    const tokens = tokenService.generateTokens({ ...userDto })
-    await tokenService.saveToken(userDto.id, tokens.refreshToken)
-    return {
-      ...tokens,
-      user: userDto,
-    }
+    return this.generateToken(user)
   }
 
   async login(email, password) {
@@ -42,13 +46,7 @@ class UserService {
       throw ApiError.badRequest('User does not exist')
     }
 
-    const userDto = new UserDto(user)
-    const tokens = tokenService.generateTokens({ ...userDto })
-    await tokenService.saveToken(userDto.id, tokens.refreshToken)
-    return {
-      ...tokens,
-      user: userDto,
-    }
+    return this.generateToken(user)
   }
 
   async logout(refreshToken) {
@@ -59,21 +57,13 @@ class UserService {
     if (!refreshToken) {
       throw ApiError.unauthorizedError()
     }
-    const userData = tokenService.validateToken(refreshToken)
+    const userData = tokenService.validateRefreshToken(refreshToken)
     const tokenFromDb = await tokenService.findToken(refreshToken)
     if (!userData || !tokenFromDb) {
       throw ApiError.unauthorizedError()
     }
-
     const user = await User.findByPk(userData.id)
-    const userDto = new UserDto(user)
-    const tokens = tokenService.generateTokens({ ...userDto })
-
-    await tokenService.saveToken(userDto.id, tokens.refreshToken)
-    return {
-      ...tokens,
-      user: userDto,
-    }
+    return this.generateToken(user)
   }
 
   async activate(activationLink) {
@@ -83,14 +73,6 @@ class UserService {
     }
     user.isActivated = true
     await user.save()
-  }
-
-  async auth(req, res, next) {
-    const { id } = req.query
-    if (!id) {
-      return next(ApiError.badRequest('id does not exist'))
-    }
-    res.json(id)
   }
 }
 

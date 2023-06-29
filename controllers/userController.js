@@ -71,14 +71,6 @@ class UserController {
       next(e)
     }
   }
-
-  async auth(req, res, next) {
-    const { id } = req.query
-    if (!id) {
-      return next(ApiError.badRequest('id does not exist'))
-    }
-    res.json(id)
-  }
 }
 
 module.exports = new UserController()

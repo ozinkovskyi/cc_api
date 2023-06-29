@@ -13,7 +13,7 @@ module.exports = function (req, res, next) {
       return next(ApiError.unauthorizedError())
     }
 
-    const userData = tokenService.validateToken(accessToken)
+    const userData = tokenService.validateAccessToken(accessToken)
     if (!userData) {
       return next(ApiError.unauthorizedError())
     }
