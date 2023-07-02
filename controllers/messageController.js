@@ -1,15 +1,18 @@
 const MessageService = require('../services/messageService')
+const OpenAIService = require('../services/openAIService')
 
 class MessageController {
   async create(req, res, next) {
     try {
       const { conversation_id, text } = req.body
       const user_id = req.user.id
+      const params = [{ role: 'user', content: text }]
 
+      const openAIresponse = await OpenAIService.create(params)
       const message = await MessageService.create(
         user_id,
         conversation_id,
-        text
+        openAIresponse
       )
       return res.json(message)
     } catch (e) {
