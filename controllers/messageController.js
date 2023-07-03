@@ -1,5 +1,4 @@
 const MessageService = require('../services/messageService')
-const OpenAIService = require('../services/openAIService')
 
 class MessageController {
   async create(req, res, next) {

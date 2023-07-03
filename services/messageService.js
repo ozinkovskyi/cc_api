@@ -1,5 +1,4 @@
 const { Message } = require('../models/models')
-const OpenAIService = require('./openAIService')
 
 class MessageService {
   async getOne(id, user_id, conversation_id) {
@@ -13,22 +12,11 @@ class MessageService {
   }
 
   async create(user_id, conversation_id, text) {
-    const params = [{ role: 'user', content: text }]
-
-    const openAIresponse = await OpenAIService.create(params)
-
-    await Message.create({
+    return await Message.create({
       user_id,
       conversation_id,
       role: 'user',
       text,
-    })
-
-    return await Message.create({
-      user_id,
-      conversation_id,
-      role: 'assistant',
-      text: openAIresponse,
     })
   }
 
