@@ -16,21 +16,20 @@ class MessageService {
     const params = [{ role: 'user', content: text }]
 
     const openAIresponse = await OpenAIService.create(params)
-    const userMessage = await Message.create({
+
+    await Message.create({
       user_id,
       conversation_id,
       role: 'user',
       text,
     })
 
-    const interlocutorMessage = await Message.create({
+    return await Message.create({
       user_id,
       conversation_id,
       role: 'assistant',
       text: openAIresponse,
     })
-
-    return { userMessage, interlocutorMessage }
   }
 
   async getAll(user_id, conversation_id) {
