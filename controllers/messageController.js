@@ -6,15 +6,13 @@ class MessageController {
     try {
       const { conversation_id, text } = req.body
       const user_id = req.user.id
-      const params = [{ role: 'user', content: text }]
 
-      const openAIresponse = await OpenAIService.create(params)
-      const message = await MessageService.create(
+      const response = await MessageService.create(
         user_id,
         conversation_id,
-        openAIresponse
+        text
       )
-      return res.json(message)
+      return res.json(response)
     } catch (e) {
       next(e)
     }

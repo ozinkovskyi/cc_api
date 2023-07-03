@@ -6,17 +6,13 @@ const configuration = new Configuration({
 })
 
 class OpenAIService {
-  async create(messages = [{ role: 'user', content: 'Say this is a test!' }]) {
+  async create(messages = []) {
     const openai = new OpenAIApi(configuration)
     const response = await openai.createChatCompletion({
       model: process.env.OPENAI_MODEL,
       messages,
     })
-    console.log(response, 'response<<<<')
-    console.log(
-      response.data.choices,
-      'response.data.choices<<<<<<<<<<<<<<<<<<<<<'
-    )
+
     return response.data.choices[0].message.content
   }
 }

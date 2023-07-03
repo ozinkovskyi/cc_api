@@ -2,50 +2,48 @@ const sequelize = require('../db')
 const { DataTypes } = require('sequelize')
 
 const User = sequelize.define('user', {
-  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+  id: {
+    type: DataTypes.UUID,
+    defaultValue: DataTypes.UUIDV4,
+    primaryKey: true,
+  },
   email: { type: DataTypes.STRING, unique: true },
   password: { type: DataTypes.STRING },
   isActivated: { type: DataTypes.BOOLEAN, defaultValue: false },
   activationLink: { type: DataTypes.STRING },
-  role: { type: DataTypes.STRING, defaultValue: 'USER' },
+  role: { type: DataTypes.STRING, defaultValue: 'user' },
 })
 
 const Token = sequelize.define('token', {
-  user_id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    references: {
-      model: 'user',
-      key: 'id',
-    },
-  },
-  refreshToken: { type: DataTypes.STRING, allowNull: false },
+  user_id: { type: DataTypes.UUID, allowNull: false },
+  refreshToken: { type: DataTypes.STRING(500), allowNull: false },
 })
 
 const Profile = sequelize.define('profile', {
-  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  user_id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    references: {
-      model: 'user',
-      key: 'id',
-    },
-  },
+  user_id: { type: DataTypes.UUID, allowNull: false },
   username: { type: DataTypes.STRING, unique: true, allowNull: false },
   avatar: { type: DataTypes.STRING },
 })
 
 const Conversation = sequelize.define('conversation', {
-  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  user_id: { type: DataTypes.INTEGER, allowNull: false },
+  id: {
+    type: DataTypes.UUID,
+    defaultValue: DataTypes.UUIDV4,
+    primaryKey: true,
+  },
+  user_id: { type: DataTypes.UUID, allowNull: false },
   interlocutor: { type: DataTypes.STRING, allowNull: false },
 })
 
 const Message = sequelize.define('message', {
-  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-  user_id: { type: DataTypes.INTEGER, allowNull: false },
-  conversation_id: { type: DataTypes.INTEGER, allowNull: false },
+  id: {
+    type: DataTypes.UUID,
+    defaultValue: DataTypes.UUIDV4,
+    primaryKey: true,
+  },
+  user_id: { type: DataTypes.UUID, allowNull: false },
+  conversation_id: { type: DataTypes.UUID, allowNull: false },
+  role: { type: DataTypes.STRING, allowNull: false },
   text: { type: DataTypes.STRING },
 })
 
