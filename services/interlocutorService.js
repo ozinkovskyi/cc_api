@@ -1,6 +1,7 @@
 const { Configuration, OpenAIApi } = require('openai')
 const { Message } = require('../models/models')
 const MessageService = require('./messageService')
+const ConversationService = require('./conversationService')
 
 const configuration = new Configuration({
   organization: process.env.OPENAI_ORGANIZATION_ID,
@@ -29,7 +30,18 @@ class InterlocutorService {
   async createAIResponse(user_id, conversation_id, content) {
     const prevContext =
       (await this._getPreviousContext(user_id, conversation_id)) || []
-    const params = [...prevContext, { role: 'user', content }]
+    const interlocutor = await ConversationService._getInterlocutor(
+      conversation_id
+    )
+    const params = [
+      ...prevContext,
+      {
+        role: 'system',
+        content: `let's play a game, imagine that you are ${interlocutor} - a historical figure,
+  we will have a friendly conversation and you will answer on his behalf.`,
+      },
+      { role: 'user', content },
+    ]
 
     const openAIresponse = await this._getOpenAIResponse(params)
     return await Message.create({
