@@ -14,6 +14,7 @@ class InterlocutorService {
     const response = await openai.createChatCompletion({
       model: process.env.OPENAI_MODEL,
       messages,
+      temperature: 1,
     })
 
     return response.data.choices[0].message.content

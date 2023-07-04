@@ -44,7 +44,7 @@ const Message = sequelize.define('message', {
   user_id: { type: DataTypes.UUID, allowNull: false },
   conversation_id: { type: DataTypes.UUID, allowNull: false },
   role: { type: DataTypes.STRING, allowNull: false },
-  text: { type: DataTypes.STRING },
+  text: { type: DataTypes.TEXT },
 })
 
 User.hasOne(Profile, { foreignKey: 'user_id', as: 'profile' })
