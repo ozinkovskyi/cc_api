@@ -1,5 +1,6 @@
 const { Configuration, OpenAIApi } = require('openai')
 const { Message } = require('../models/models')
+const MessageService = require('./messageService')
 
 const configuration = new Configuration({
   organization: process.env.OPENAI_ORGANIZATION_ID,
@@ -7,7 +8,7 @@ const configuration = new Configuration({
 })
 
 class InterlocutorService {
-  async create(messages = []) {
+  async _getOpenAIResponse(messages = []) {
     const openai = new OpenAIApi(configuration)
     const response = await openai.createChatCompletion({
       model: process.env.OPENAI_MODEL,
@@ -17,11 +18,20 @@ class InterlocutorService {
     return response.data.choices[0].message.content
   }
 
+  async _getPreviousContext(user_id, conversation_id) {
+    const prevMessages = await MessageService.getAll(user_id, conversation_id)
+    return prevMessages.map(({ role, text }) => ({
+      role,
+      content: text,
+    }))
+  }
+
   async createAIResponse(user_id, conversation_id, content) {
-    const params = [{ role: 'user', content }]
+    const prevContext =
+      (await this._getPreviousContext(user_id, conversation_id)) || []
+    const params = [...prevContext, { role: 'user', content }]
 
-    const openAIresponse = await this.create(params)
-
+    const openAIresponse = await this._getOpenAIResponse(params)
     return await Message.create({
       user_id,
       conversation_id,

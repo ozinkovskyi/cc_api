@@ -1,12 +1,12 @@
 const ApiError = require('../error/ApiError')
-const winston = require('winston')
+const logger = require('../utils/logger')
 
 module.exports = function (err, req, res, next) {
   if (res.headersSent) {
     return next(err)
   }
 
-  winston.error(err.stack)
+  logger.error(err.stack)
 
   if (err instanceof ApiError) {
     return res
