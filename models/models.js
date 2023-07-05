@@ -32,7 +32,18 @@ const Conversation = sequelize.define('conversation', {
     primaryKey: true,
   },
   user_id: { type: DataTypes.UUID, allowNull: false },
-  interlocutor: { type: DataTypes.STRING, allowNull: false },
+  interlocutor: {
+    type: DataTypes.JSONB,
+    allowNull: false,
+    defaultValue: {},
+    get() {
+      const interlocutor = this.getDataValue('interlocutor')
+      return interlocutor ? interlocutor : { name: null, img: null }
+    },
+    set(value) {
+      this.setDataValue('interlocutor', value)
+    },
+  },
 })
 
 const Message = sequelize.define('message', {

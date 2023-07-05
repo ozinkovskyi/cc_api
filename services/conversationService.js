@@ -1,20 +1,29 @@
 const { Conversation } = require('../models/models')
 const ApiError = require('../error/ApiError')
-
+const ImgService = require('./imgService')
 class ConversationService {
-  async create(user_id, interlocutor) {
+  async create(user_id, name) {
     const existingConversation = await Conversation.findOne({
       where: {
         user_id,
-        interlocutor,
+        'interlocutor.name': name,
       },
     })
+
     if (existingConversation) {
-      throw ApiError.badRequest(`Conversation already exists`)
+      throw ApiError.badRequest('Conversation already exists')
     }
+
+    // const img = await ImgService.downloadAndSaveImage(name)
+    //TODO:: temporary mock
+    const img =
+      'https://hips.hearstapps.com/hmg-prod/images/louis.jpg?resize=1200:*'
     return await Conversation.create({
       user_id,
-      interlocutor,
+      interlocutor: {
+        name,
+        img,
+      },
     })
   }
 
