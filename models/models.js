@@ -47,6 +47,7 @@ const Conversation = sequelize.define('conversation', {
   latestMessage: {
     type: DataTypes.JSONB,
     allowNull: true,
+    defaultValue: { text: '', createdAt: '' },
     get() {
       const message = this.getDataValue('latestMessage')
       if (message) {
