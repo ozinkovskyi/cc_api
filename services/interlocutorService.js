@@ -44,13 +44,9 @@ class InterlocutorService {
       { role: 'user', content },
     ]
 
-    const openAIresponse = await this._getOpenAIResponse(params)
-    return await Message.create({
-      user_id,
-      conversation_id,
-      role: 'assistant',
-      text: openAIresponse,
-    })
+    const text = await this._getOpenAIResponse(params)
+    const role = 'assistant'
+    return await MessageService.create(user_id, conversation_id, text, role)
   }
 }
 

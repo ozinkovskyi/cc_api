@@ -5,11 +5,12 @@ class MessageController {
     try {
       const { conversation_id, text } = req.body
       const user_id = req.user.id
-
+      const role = 'user'
       const response = await MessageService.create(
         user_id,
         conversation_id,
-        text
+        text,
+        role
       )
       return res.json(response)
     } catch (e) {

@@ -11,11 +11,11 @@ class MessageService {
     })
   }
 
-  async create(user_id, conversation_id, text) {
+  async create(user_id, conversation_id, text, role) {
     return await Message.create({
       user_id,
       conversation_id,
-      role: 'user',
+      role,
       text,
     })
   }
