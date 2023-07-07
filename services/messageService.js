@@ -1,5 +1,5 @@
-const { Message } = require('../models/models')
-
+const { Message, Conversation } = require('../models/models')
+const sequelize = require('../db')
 class MessageService {
   async getOne(id, user_id, conversation_id) {
     return Message.findOne({
@@ -12,12 +12,33 @@ class MessageService {
   }
 
   async create(user_id, conversation_id, text, role) {
-    return await Message.create({
-      user_id,
-      conversation_id,
-      role,
-      text,
+    let createdMessage = null
+
+    await sequelize.transaction(async (transaction) => {
+      createdMessage = await Message.create(
+        {
+          user_id,
+          conversation_id,
+          role,
+          text,
+        },
+        { transaction }
+      )
+
+      await Conversation.update(
+        {
+          latestMessage: createdMessage.dataValues,
+        },
+        {
+          where: {
+            id: conversation_id,
+          },
+          transaction,
+        }
+      )
     })
+
+    return createdMessage
   }
 
   async getAll(user_id, conversation_id) {

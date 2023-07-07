@@ -44,6 +44,22 @@ const Conversation = sequelize.define('conversation', {
       this.setDataValue('interlocutor', value)
     },
   },
+  latestMessage: {
+    type: DataTypes.JSONB,
+    allowNull: true,
+    get() {
+      const message = this.getDataValue('latestMessage')
+      if (message) {
+        const { user_id, conversation_id, ...messageWithoutIds } = message
+        return messageWithoutIds
+      }
+      return null
+    },
+    set(value) {
+      const { user_id, conversation_id, ...messageWithoutIds } = value
+      this.setDataValue('latestMessage', messageWithoutIds)
+    },
+  },
 })
 
 const Message = sequelize.define('message', {
