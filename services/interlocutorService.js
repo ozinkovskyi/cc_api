@@ -38,7 +38,7 @@ class InterlocutorService {
       ...prevContext,
       {
         role: 'system',
-        content: `let's play a game, imagine that you are ${interlocutor} - a historical figure,
+        content: `let's play a game, imagine that you are ${interlocutor.name} - a historical figure,
   we will have a friendly conversation and you will answer on his behalf.`,
       },
       { role: 'user', content },
