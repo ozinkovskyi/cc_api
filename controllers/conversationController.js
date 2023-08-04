@@ -1,4 +1,4 @@
-const ConversationService = require('../services/ConversationService')
+const ConversationService = require('../services/conversationService')
 
 class ConversationController {
   async create(req, res, next) {
