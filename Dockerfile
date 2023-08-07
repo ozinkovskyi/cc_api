@@ -1,4 +1,5 @@
-FROM node:18
+# Build stage
+FROM node:18 AS build-deps
 
 WORKDIR /app
 
