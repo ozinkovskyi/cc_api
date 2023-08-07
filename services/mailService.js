@@ -15,11 +15,13 @@ class MailService {
 
   async sendActivationMail(to, link) {
     const html = `<div><a href='${link}'>click to confirm your account</a></div>`
+    const hostname = process.env.HOSTNAME
+    const PORT = process.env.PORT
 
     await this.transporter.sendMail({
       from: process.env.SMTP_USER,
       to,
-      subject: `Activation Account ${process.env.API_URL}`,
+      subject: `Server running at http://${hostname}:${PORT}/`,
       text: '',
       html,
     })

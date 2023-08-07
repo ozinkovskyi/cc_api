@@ -9,8 +9,8 @@ const fileUpload = require('express-fileupload')
 const errorHandler = require('./middleware/ErrorHandlingMiddleware')
 const cookieParser = require('cookie-parser')
 
-const hostname = process.env.HOSTNAME || '127.0.0.1'
-const PORT = process.env.PORT || 5000
+const hostname = process.env.HOSTNAME
+const PORT = process.env.PORT
 
 const app = express()
 
