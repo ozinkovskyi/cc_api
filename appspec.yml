@@ -9,7 +9,7 @@ hooks:
       timeout: 300
       runas: root
   BeforeInstall:
-    - location: scripts/export_env_variables
+    - location: scripts/export_env_variables.sh
       timeout: 300
       runas: root
     - location: scripts/start_services.sh
