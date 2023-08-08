@@ -1,5 +1,6 @@
 #!/bin/bash
 export NODE_ENV=production #
+chmod +x /home/ec2-user/myapp/scripts/*.sh
 
 # AWS Parameter Store
 export OPENAI_MODEL=$(aws ssm get-parameter --name "/cc_api/$NODE_ENV/OPENAI_MODEL" --with-decryption --query "Parameter.Value" --output text)
