@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 export NODE_ENV=production #
 
-aws configure set default.region us-west-1
+aws configure set default.region eu-west-1
 
 chmod +x /home/ec2-user/myapp/scripts/*.sh
 
