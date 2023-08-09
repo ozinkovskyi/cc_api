@@ -1,21 +1,43 @@
 #!/usr/bin/bash
-export NODE_ENV=production #
 
-# AWS Parameter Store
-export OPENAI_MODEL=$(aws ssm get-parameter --name "/cc_api/$NODE_ENV/OPENAI_MODEL" --with-decryption --query "Parameter.Value" --output text)
-export OPENAI_ORGANIZATION_ID=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/OPENAI_ORGANIZATION_ID --with-decryption --query 'Parameter.Value' --output text)
-export OPENAI_API_KEY=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/OPENAI_API_KEY --with-decryption --query 'Parameter.Value' --output text)
-export SMTP_USER=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/SMTP_USER --with-decryption --query 'Parameter.Value' --output text)
-export SMTP_PASSWORD=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/SMTP_PASSWORD --with-decryption --query 'Parameter.Value' --output text)
-export SMTP_PORT=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/SMTP_PORT --with-decryption --query 'Parameter.Value' --output text)
-export SMTP_HOST=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/SMTP_HOST --with-decryption --query 'Parameter.Value' --output text)
-export JWT_REFRESH_KEY=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/JWT_REFRESH_KEY --with-decryption --query 'Parameter.Value' --output text)
-export JWT_ACCESS_KEY=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/JWT_ACCESS_KEY --with-decryption --query 'Parameter.Value' --output text)
-export DB_PORT=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/DB_PORT --with-decryption --query 'Parameter.Value' --output text)
-export DB_HOST=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/DB_HOST --with-decryption --query 'Parameter.Value' --output text)
-export DB_USER=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/DB_USER --with-decryption --query 'Parameter.Value' --output text)
-export DB_PASSWORD=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/DB_PASSWORD --with-decryption --query 'Parameter.Value' --output text)
-export DB_NAME=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/DB_NAME --query 'Parameter.Value' --output text)
-export HOSTNAME=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/HOSTNAME --query 'Parameter.Value' --output text)
-export PORT=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/PORT --query 'Parameter.Value' --output text)
-export CLIENT_URL=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/CLIENT_URL --query 'Parameter.Value' --output text)
+# Set environment to production
+export NODE_ENV=production
+
+# Fetch parameters from AWS Parameter Store and handle any errors
+fetch_param() {
+    local param_name=$1
+    local env_var_name=$2
+    local decrypted=$3
+
+    local cmd="aws ssm get-parameter --name \"$param_name\""
+    [ "$decrypted" == "true" ] && cmd="$cmd --with-decryption"
+    cmd="$cmd --query \"Parameter.Value\" --output text"
+
+    value=$(eval $cmd)
+
+    if [ $? -ne 0 ]; then
+        echo "Error fetching $param_name from AWS Parameter Store"
+        exit 1
+    fi
+
+    export $env_var_name="$value"
+}
+
+# Fetching environment specific parameters from AWS Parameter Store
+fetch_param "/cc_api/$NODE_ENV/OPENAI_MODEL" "OPENAI_MODEL" "true"
+fetch_param "/cc_api/$NODE_ENV/OPENAI_ORGANIZATION_ID" "OPENAI_ORGANIZATION_ID" "true"
+fetch_param "/cc_api/$NODE_ENV/OPENAI_API_KEY" "OPENAI_API_KEY" "true"
+fetch_param "/cc_api/$NODE_ENV/SMTP_USER" "SMTP_USER" "true"
+fetch_param "/cc_api/$NODE_ENV/SMTP_PASSWORD" "SMTP_PASSWORD" "true"
+fetch_param "/cc_api/$NODE_ENV/SMTP_PORT" "SMTP_PORT" "true"
+fetch_param "/cc_api/$NODE_ENV/SMTP_HOST" "SMTP_HOST" "true"
+fetch_param "/cc_api/$NODE_ENV/JWT_REFRESH_KEY" "JWT_REFRESH_KEY" "true"
+fetch_param "/cc_api/$NODE_ENV/JWT_ACCESS_KEY" "JWT_ACCESS_KEY" "true"
+fetch_param "/cc_api/$NODE_ENV/DB_PORT" "DB_PORT" "true"
+fetch_param "/cc_api/$NODE_ENV/DB_HOST" "DB_HOST" "true"
+fetch_param "/cc_api/$NODE_ENV/DB_USER" "DB_USER" "true"
+fetch_param "/cc_api/$NODE_ENV/DB_PASSWORD" "DB_PASSWORD" "true"
+fetch_param "/cc_api/$NODE_ENV/DB_NAME" "DB_NAME" "false"
+fetch_param "/cc_api/$NODE_ENV/HOSTNAME" "HOSTNAME" "false"
+fetch_param "/cc_api/$NODE_ENV/PORT" "PORT" "false"
+fetch_param "/cc_api/$NODE_ENV/CLIENT_URL" "CLIENT_URL" "false"
