@@ -1,3 +1,3 @@
 #!/usr/bin/bash
 cd /home/ec2-user/myapp
-docker-compose down
+/usr/local/bin/docker-compose down
