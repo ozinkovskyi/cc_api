@@ -3,6 +3,9 @@
 # Set environment to production
 export NODE_ENV=production
 
+# Initialize or overwrite the .env file
+echo "" > /home/ec2-user/myapp/.env
+
 # Fetch parameters from AWS Parameter Store and handle any errors
 fetch_param() {
     local param_name=$1
@@ -20,7 +23,11 @@ fetch_param() {
         exit 1
     fi
 
+    # Export the environment variable
     export $env_var_name="$value"
+
+    # Append the environment variable to the .env file
+    echo "$env_var_name=$value" >> /home/ec2-user/myapp/.env
 }
 
 # Fetching environment specific parameters from AWS Parameter Store

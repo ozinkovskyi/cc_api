@@ -9,6 +9,8 @@ services:
     restart: always
     environment:
       - NODE_ENV=production
+    env_file:
+      - .env  # указание пути к файлу .env для node-app
     networks:
       default:
         aliases:
@@ -19,7 +21,11 @@ services:
       dockerfile: Dockerfile.nginx
     ports:
       - '80:80'
+    environment:
+      - NODE_ENV=production
     depends_on:
       - node-app
+    env_file:
+      - .env
     networks:
       - default
