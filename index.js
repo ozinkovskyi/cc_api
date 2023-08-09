@@ -14,7 +14,7 @@ const PORT = process.env.PORT
 
 const app = express()
 
-const whitelist = [process.env.CLIENT_URL, 'http://localhost3000']
+const whitelist = [process.env.CLIENT_URL, 'http://localhost:3000']
 
 const corsOptions = {
   credentials: true,
