@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 export NODE_ENV=production #
 
 # AWS Parameter Store
