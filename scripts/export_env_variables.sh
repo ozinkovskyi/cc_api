@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/bin/bash
 export NODE_ENV=production #
 
 aws configure set default.region eu-west-1
