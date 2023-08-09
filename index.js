@@ -14,12 +14,20 @@ const PORT = process.env.PORT
 
 const app = express()
 
-app.use(
-  cors({
-    credentials: true,
-    origin: process.env.CLIENT_URL,
-  })
-)
+const whitelist = [process.env.CLIENT_URL, 'http://localhost3000']
+
+const corsOptions = {
+  credentials: true,
+  origin: function (origin, callback) {
+    if (whitelist.indexOf(origin) !== -1 || !origin) {
+      callback(null, true)
+    } else {
+      callback(new Error('Not allowed by CORS'))
+    }
+  },
+}
+
+app.use(corsOptions)
 app.use(cookieParser())
 app.use(express.json())
 // app.use(express.static())
