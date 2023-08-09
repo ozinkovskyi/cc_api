@@ -7,12 +7,12 @@ hooks:
   ApplicationStop:
     - location: scripts/stop_docker_compose.sh
       timeout: 300
-      runas: ec2-user
+      runas: root
   BeforeInstall:
     - location: scripts/export_env_variables.sh
       timeout: 300
-      runas: ec2-user
+      runas: root
   AfterInstall:
     - location: scripts/start_services.sh
       timeout: 300
-      runas: ec2-user
+      runas: root
