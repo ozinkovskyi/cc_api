@@ -1,10 +1,6 @@
 #!/bin/bash
 export NODE_ENV=production #
 
-aws configure set default.region eu-west-1
-
-sudo chmod +x /home/ec2-user/myapp/scripts/*.sh
-
 # AWS Parameter Store
 export OPENAI_MODEL=$(aws ssm get-parameter --name "/cc_api/$NODE_ENV/OPENAI_MODEL" --with-decryption --query "Parameter.Value" --output text)
 export OPENAI_ORGANIZATION_ID=$(aws ssm get-parameter --name /cc_api/$NODE_ENV/OPENAI_ORGANIZATION_ID --with-decryption --query 'Parameter.Value' --output text)
