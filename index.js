@@ -14,7 +14,7 @@ const PORT = process.env.PORT
 
 const app = express()
 
-const whitelist = [process.env.CLIENT_URL, 'http://localhost:3000']
+const whitelist = [process.env.CLIENT_URL, 'https://localhost:3000']
 
 const corsOptions = {
   credentials: true,
@@ -41,7 +41,7 @@ async function startServer() {
     await sequelize.authenticate()
     await sequelize.sync()
     app.listen(PORT, hostname, () => {
-      console.log(`Server running at http://${hostname}:${PORT}/`)
+      console.log(`Server running at https://${hostname}:${PORT}/`)
     })
   } catch (e) {
     console.log(e)
