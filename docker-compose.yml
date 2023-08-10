@@ -21,6 +21,7 @@ services:
       dockerfile: Dockerfile.nginx
     ports:
       - '80:80'
+      - '443:443'
     environment:
       - NODE_ENV=production
     depends_on:
@@ -29,3 +30,5 @@ services:
       - .env
     networks:
       - default
+    volumes:
+      - /home/ec2-user/letsencrypt:/home/ec2-user/letsencrypt
