@@ -33,7 +33,7 @@ class UserService {
     })
     await mailService.sendActivationMail(
       email,
-      `http://${hostname}:${PORT}/api/activate/${activationLink}`
+      `https://${hostname}:${PORT}/api/activate/${activationLink}`
     )
     return this.generateToken(user)
   }
