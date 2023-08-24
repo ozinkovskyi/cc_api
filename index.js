@@ -7,6 +7,7 @@ const cors = require('cors')
 const models = require('./models/models')
 const fileUpload = require('express-fileupload')
 const errorHandler = require('./middleware/ErrorHandlingMiddleware')
+const notFoundHandler = require('./middleware/NotFoundMiddleware')
 const cookieParser = require('cookie-parser')
 
 const hostname = process.env.HOSTNAME
@@ -34,6 +35,7 @@ app.use(express.json())
 app.use(fileUpload({}))
 app.use('/api', router)
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms'))
+app.use(notFoundHandler)
 app.use(errorHandler)
 
 async function startServer() {
