@@ -14,6 +14,10 @@ class ApiError extends Error {
     return new ApiError(400, message, errors)
   }
 
+  static nameDoesntExist(message = 'Name does not exist', errors = []) {
+    return new ApiError(400, message, errors)
+  }
+
   static internal(message, errors = []) {
     return new ApiError(500, message, errors)
   }

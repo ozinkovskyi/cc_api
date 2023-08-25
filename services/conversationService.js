@@ -1,12 +1,22 @@
 const { Conversation } = require('../models/models')
 const ApiError = require('../error/ApiError')
 const ImgService = require('./imgService')
+const CheckService = require('./checkService')
 class ConversationService {
+  constructor(error = 'Name does not exist') {
+    this.error = error
+  }
   async create(user_id, name) {
+    const checkedName = await CheckService.checkName(name)
+
+    if (checkedName === this.error) {
+      throw ApiError.badRequest(this.error)
+    }
+
     const existingConversation = await Conversation.findOne({
       where: {
         user_id,
-        'interlocutor.name': name,
+        'interlocutor.name': checkedName,
       },
     })
 
@@ -14,6 +24,8 @@ class ConversationService {
       throw ApiError.badRequest('Conversation already exists')
     }
 
+    const checkedOptions = await CheckService.checkExistingOptions(name)
+    console.log(checkedOptions, 'checkedOptions<<<<<<<<<')
     // const img = await ImgService.downloadAndSaveImage(name)
     //TODO:: temporary mock
     const img =
@@ -21,7 +33,7 @@ class ConversationService {
     return await Conversation.create({
       user_id,
       interlocutor: {
-        name,
+        name: checkedName,
         img,
       },
     })
