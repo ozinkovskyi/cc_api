@@ -26,8 +26,6 @@ class ConversationService {
       },
     })
 
-    console.log(existingConversation, 'existingConversation')
-
     if (existingConversation) {
       throw ApiError.badRequest('Conversation already exists')
     }
