@@ -1,6 +1,17 @@
 const ConversationService = require('../services/conversationService')
 
 class ConversationController {
+  async getOptions(req, res, next) {
+    try {
+      const { name } = req.query
+      const optionsString = await ConversationService.getOptionsForName(name)
+      const parsedOptions = JSON.parse(optionsString)
+      return res.json(parsedOptions)
+    } catch (e) {
+      next(e)
+    }
+  }
+
   async create(req, res, next) {
     try {
       const { interlocutor } = req.body

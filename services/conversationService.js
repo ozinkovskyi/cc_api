@@ -6,17 +6,28 @@ class ConversationService {
   constructor(error = 'Name does not exist') {
     this.error = error
   }
-  async create(user_id, name) {
-    const checkedName = await CheckService.checkName(name)
 
-    if (checkedName === this.error) {
+  async getOptionsForName(name) {
+    const checkedOptions = await CheckService.checkExistingOptions(name)
+    console.log(checkedOptions, 'checkedOptions<<<<<<<<<<<<<')
+    if (!checkedOptions.length) {
       throw ApiError.badRequest(this.error)
     }
+    return checkedOptions
+  }
+
+  async create(user_id, interlocutor) {
+    const { name } = interlocutor
+    // const checkedName = await CheckService.checkName(name)
+    //
+    // if (checkedName === this.error) {
+    //   throw ApiError.badRequest(this.error)
+    // }
 
     const existingConversation = await Conversation.findOne({
       where: {
         user_id,
-        'interlocutor.name': checkedName,
+        'interlocutor.name': name,
       },
     })
 
@@ -24,16 +35,14 @@ class ConversationService {
       throw ApiError.badRequest('Conversation already exists')
     }
 
-    const checkedOptions = await CheckService.checkExistingOptions(name)
-    console.log(checkedOptions, 'checkedOptions<<<<<<<<<')
+    //TODO:: temporary mock | remove comments when ImgService will be ready
     // const img = await ImgService.downloadAndSaveImage(name)
-    //TODO:: temporary mock
     const img =
       'https://hips.hearstapps.com/hmg-prod/images/louis.jpg?resize=1200:*'
     return await Conversation.create({
       user_id,
       interlocutor: {
-        name: checkedName,
+        ...interlocutor,
         img,
       },
     })
