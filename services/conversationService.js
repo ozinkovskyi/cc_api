@@ -16,19 +16,17 @@ class ConversationService {
   }
 
   async create(user_id, interlocutor) {
-    const { name } = interlocutor
-    // const checkedName = await CheckService.checkName(name)
-    //
-    // if (checkedName === this.error) {
-    //   throw ApiError.badRequest(this.error)
-    // }
+    const { id, name } = interlocutor
 
     const existingConversation = await Conversation.findOne({
       where: {
         user_id,
         'interlocutor.name': name,
+        'interlocutor.id': id,
       },
     })
+
+    console.log(existingConversation, 'existingConversation')
 
     if (existingConversation) {
       throw ApiError.badRequest('Conversation already exists')
