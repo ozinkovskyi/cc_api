@@ -1,5 +1,5 @@
-const { Message, Conversation } = require('../models/models')
-const sequelize = require('../db')
+const { Message, Conversation } = require('../db/models/entities')
+const sequelize = require('../db/config')
 class MessageService {
   async getOne(id, user_id, conversation_id) {
     return Message.findOne({

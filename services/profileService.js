@@ -1,4 +1,4 @@
-const { Profile } = require('../models/models')
+const { Profile } = require('../db/models/entities')
 
 class ProfileService {
   // create(post) {

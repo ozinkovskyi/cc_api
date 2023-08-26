@@ -1,5 +1,4 @@
 const { Configuration, OpenAIApi } = require('openai')
-const { Message } = require('../models/models')
 const MessageService = require('./messageService')
 const ConversationService = require('./conversationService')
 const TokenCountService = require('./tokenCountService')

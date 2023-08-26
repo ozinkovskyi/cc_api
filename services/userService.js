@@ -1,4 +1,4 @@
-const { User } = require('../models/models')
+const { User } = require('../db/models/entities')
 const ApiError = require('../error/ApiError')
 const bcrypt = require('bcrypt')
 const uuid = require('uuid')

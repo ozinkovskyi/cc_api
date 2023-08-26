@@ -1,4 +1,4 @@
-const { Conversation } = require('../models/models')
+const { Conversation } = require('../db/models/entities')
 const ApiError = require('../error/ApiError')
 const ImgService = require('./imgService')
 const CheckService = require('./checkService')
@@ -9,7 +9,6 @@ class ConversationService {
 
   async getOptionsForName(name) {
     const checkedOptions = await CheckService.checkExistingOptions(name)
-    console.log(checkedOptions, 'checkedOptions<<<<<<<<<<<<<')
     if (!checkedOptions.length) {
       throw ApiError.badRequest(this.error)
     }
