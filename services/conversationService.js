@@ -3,13 +3,16 @@ const ApiError = require('../error/ApiError')
 const ImgService = require('./imgService')
 const CheckService = require('./checkService')
 class ConversationService {
-  constructor(error = 'Name does not exist') {
+  constructor(error = 'Name does not exist.') {
     this.error = error
   }
 
-  async getOptionsForName(name) {
-    const checkedOptions = await CheckService.checkExistingOptions(name)
-    if (!checkedOptions.length) {
+  async getOptionsForName(name, description) {
+    const checkedOptions = await CheckService.checkExistingOptions(
+      name,
+      description
+    )
+    if (checkedOptions === this.error) {
       throw ApiError.badRequest(this.error)
     }
     return checkedOptions
@@ -32,8 +35,8 @@ class ConversationService {
 
     //TODO:: temporary mock | remove comments when ImgService will be ready
     // const img = await ImgService.downloadAndSaveImage(name)
-    const img =
-      'https://hips.hearstapps.com/hmg-prod/images/louis.jpg?resize=1200:*'
+    const img = ''
+    // 'https://hips.hearstapps.com/hmg-prod/images/louis.jpg?resize=1200:*'
     return await Conversation.create({
       user_id,
       interlocutor: {

@@ -1,10 +1,17 @@
 const ConversationService = require('../services/conversationService')
+const { error } = require('winston')
 
 class ConversationController {
+  constructor(error = 'Name does not exist.') {
+    this.error = error
+  }
   async getOptions(req, res, next) {
     try {
-      const { name } = req.query
-      const optionsString = await ConversationService.getOptionsForName(name)
+      const { name, description = '' } = req.query
+      const optionsString = await ConversationService.getOptionsForName(
+        name,
+        description
+      )
       const parsedOptions = JSON.parse(optionsString)
       return res.json(parsedOptions)
     } catch (e) {

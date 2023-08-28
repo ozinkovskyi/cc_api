@@ -6,7 +6,7 @@ const configuration = new Configuration({
 })
 
 class CheckService {
-  constructor(error = 'Name does not exist') {
+  constructor(error = 'Name does not exist.') {
     this.error = error
   }
   async _getOpenAIResponse(messages = []) {
@@ -20,14 +20,14 @@ class CheckService {
     return response.data.choices[0].message.content
   }
 
-  async checkExistingOptions(name) {
+  async checkExistingOptions(name, description) {
     const format =
       '[{ "name": "Name", "description": "shortDescriptionInFewWords1", "id": "uniqueId1" }, { "name": "Name", "description": "shortDescriptionInFewWords2", "id": "uniqueId1" }, ...]'
 
     const params = [
       {
         role: 'system',
-        content: `Provide information about "${name}". If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. If the name doesn't match any known figure or character, reply with '${this.error}'.`,
+        content: `Provide information about "${name}" (${description}). If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. If the name doesn't match any known figure or character, reply with '${this.error}'.`,
       },
     ]
     return await this._getOpenAIResponse(params)
