@@ -6,8 +6,6 @@ services:
       dockerfile: Dockerfile
     ports:
       - '8080:8080'
-      - '127.0.0.1:8080:8080'
-      - '172.31.0.69:8080:8080'
     restart: always
     environment:
       - NODE_ENV=production
@@ -24,8 +22,6 @@ services:
     ports:
       - '80:80'
       - '443:443'
-      - '172.31.0.69:80:80'
-      - '172.31.0.69:443:443'
     environment:
       - NODE_ENV=production
     depends_on:
