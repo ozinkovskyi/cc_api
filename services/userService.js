@@ -18,8 +18,7 @@ class UserService {
   }
 
   async registration(email, password) {
-    const hostname = process.env.HOSTNAME
-    const PORT = process.env.PORT
+    const clientName = process.env.CLIENT_URL
     const existingUser = await User.findOne({ where: { email } })
     if (existingUser) {
       throw ApiError.badRequest(`User with this ${email} already exists`)
@@ -33,7 +32,7 @@ class UserService {
     })
     await mailService.sendActivationMail(
       email,
-      `https://${hostname}:${PORT}/api/activate/${activationLink}`
+      `${clientName}/activate/${activationLink}`
     )
     return this.generateToken(user)
   }
