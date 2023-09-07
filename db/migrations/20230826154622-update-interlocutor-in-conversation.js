@@ -19,11 +19,14 @@ module.exports = {
           description: null,
           ...conversation.interlocutor,
         }
+
         await queryInterface.sequelize.query(
-          `UPDATE "conversations" SET "interlocutor" = '${JSON.stringify(
-            updatedInterlocutor
-          )}' WHERE "id" = '${conversation.id}'`,
+          `UPDATE "conversations" SET "interlocutor" = :interlocutor WHERE "id" = :id`,
           {
+            replacements: {
+              interlocutor: JSON.stringify(updatedInterlocutor),
+              id: conversation.id,
+            },
             transaction,
           }
         )
@@ -45,11 +48,14 @@ module.exports = {
       for (const conversation of conversations) {
         const { id, description, ...remainingInterlocutor } =
           conversation.interlocutor
+
         await queryInterface.sequelize.query(
-          `UPDATE "conversations" SET "interlocutor" = '${JSON.stringify(
-            remainingInterlocutor
-          )}' WHERE "id" = '${conversation.id}'`,
+          `UPDATE "conversations" SET "interlocutor" = :interlocutor WHERE "id" = :id`,
           {
+            replacements: {
+              interlocutor: JSON.stringify(remainingInterlocutor),
+              id: conversation.id,
+            },
             transaction,
           }
         )

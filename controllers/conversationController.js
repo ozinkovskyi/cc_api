@@ -1,5 +1,4 @@
 const ConversationService = require('../services/conversationService')
-const { error } = require('winston')
 
 class ConversationController {
   constructor(error = 'Name does not exist.') {

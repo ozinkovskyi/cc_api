@@ -1,6 +1,5 @@
 const sequelize = require('../../config')
 const { DataTypes } = require('sequelize')
-const User = require('./User')
 
 const Conversation = sequelize.define('conversation', {
   id: {
