@@ -27,7 +27,7 @@ class ConversationController {
         user_id,
         interlocutor
       )
-      return res.json(conversation)
+      return res.status(201).json(conversation)
     } catch (e) {
       next(e)
     }

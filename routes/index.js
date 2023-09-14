@@ -17,7 +17,7 @@ router.use(
 
   userRouter
 )
-router.use('/profile', profileRouter)
+router.use('/profile', authMiddleware, profileRouter)
 router.use('/conversation', authMiddleware, conversationRouter)
 router.use('/message', authMiddleware, messageRouter)
 router.use('/interlocutor', authMiddleware, interlocutorRouter)

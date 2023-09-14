@@ -5,6 +5,7 @@ const uuid = require('uuid')
 const mailService = require('./mailService')
 const tokenService = require('./tokenService')
 const UserDto = require('../dto/userDto')
+const ProfileService = require('./profileService')
 
 class UserService {
   async generateToken(user) {
@@ -30,6 +31,7 @@ class UserService {
       password: hashedPass,
       activationLink,
     })
+    await ProfileService.create(user.id, null, null, null)
     await mailService.sendActivationMail(
       email,
       `${clientName}/activate/${activationLink}`

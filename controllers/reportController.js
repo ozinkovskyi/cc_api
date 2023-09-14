@@ -7,7 +7,7 @@ class ReportController {
       const { id, email } = req.user
 
       const report = await ReportService.create(title, description, id, email)
-      return res.json(report)
+      return res.status(201).json(report)
     } catch (e) {
       next(e)
     }
