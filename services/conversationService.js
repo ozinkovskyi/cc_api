@@ -1,6 +1,5 @@
 const { Conversation } = require('../db/models/entities')
 const ApiError = require('../error/ApiError')
-const ImgService = require('./imgService')
 const CheckService = require('./checkService')
 class ConversationService {
   constructor(error = 'Name does not exist.') {
@@ -33,15 +32,11 @@ class ConversationService {
       throw ApiError.badRequest('Conversation already exists')
     }
 
-    //TODO:: temporary mock | remove comments when ImgService will be ready
-    // const img = await ImgService.downloadAndSaveImage(name)
-    const img = ''
-    // 'https://hips.hearstapps.com/hmg-prod/images/louis.jpg?resize=1200:*'
     return await Conversation.create({
       user_id,
       interlocutor: {
         ...interlocutor,
-        img,
+        img: '',
       },
     })
   }

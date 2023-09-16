@@ -27,10 +27,12 @@ class CheckService {
     const params = [
       {
         role: 'system',
-        content: `Provide information about "${name}" (${description}). If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. If the name doesn't match any known figure or character, reply with '${this.error}'.`,
+        content: `Provide information about "${name}" (${description}).If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. If the name doesn't match any known figure or character, reply with '${this.error}'.always return according to the format if there are no errors`,
       },
     ]
-    return await this._getOpenAIResponse(params)
+    const test = await this._getOpenAIResponse(params)
+    console.log(test, '<<<')
+    return test
   }
 }
 

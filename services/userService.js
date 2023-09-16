@@ -31,7 +31,12 @@ class UserService {
       password: hashedPass,
       activationLink,
     })
-    await ProfileService.create(user.id, null, null, null)
+    await ProfileService.create({
+      user_id: user.id,
+      avatar: '',
+      username: '',
+      bio: '',
+    })
     await mailService.sendActivationMail(
       email,
       `${clientName}/activate/${activationLink}`
