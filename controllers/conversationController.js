@@ -1,7 +1,9 @@
 const ConversationService = require('../services/conversationService')
+const { NAME_NOT_EXIST } = require('../constants/errorMessages')
+const { CONVERSATION_DELETE } = require('../constants/successMessages')
 
 class ConversationController {
-  constructor(error = 'Name does not exist.') {
+  constructor(error = NAME_NOT_EXIST) {
     this.error = error
   }
   async getOptions(req, res, next) {
@@ -50,7 +52,7 @@ class ConversationController {
       const { id: user_id } = req.user
       const { id } = req.body
       await ConversationService.delete(id, user_id)
-      return res.json({ message: 'Conversation deleted successfully' })
+      return res.json({ message: CONVERSATION_DELETE })
     } catch (e) {
       next(e)
     }

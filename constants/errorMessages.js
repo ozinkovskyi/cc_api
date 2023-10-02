@@ -1,0 +1,15 @@
+module.exports = {
+  INCORRECT_OLD_PASSWORD: 'Incorrect old password',
+  USER_NOT_FOUND: 'User not found',
+  USER_NONEXISTENT: 'User does not exist',
+  UNEXPECTED_ERROR: 'Unexpected error',
+  USER_UNAUTHORIZED: 'User is not authorized',
+  NAME_NOT_EXIST: 'Name does not exist.',
+  VALIDATION_ERR: 'Validation error',
+  CONVERSATION_EXIST: 'Conversation already exists.',
+  CONVERSATION_NOT_FOUND: 'Conversation not found.',
+  CONVERSATION_NOT_EXIST:
+    "Conversation doesn't exist or you don't have permission to delete it",
+  PROFILE_NOT_FOUND: 'Profile not found.',
+  PAGE_NOT_FOUND: 'Page not found',
+}

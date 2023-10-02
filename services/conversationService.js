@@ -1,8 +1,14 @@
 const { Conversation } = require('../db/models/entities')
 const ApiError = require('../error/ApiError')
 const CheckService = require('./checkService')
+const {
+  NAME_NOT_EXIST,
+  CONVERSATION_EXIST,
+  CONVERSATION_NOT_EXIST,
+  CONVERSATION_NOT_FOUND,
+} = require('../constants/errorMessages')
 class ConversationService {
-  constructor(error = 'Name does not exist.') {
+  constructor(error = NAME_NOT_EXIST) {
     this.error = error
   }
 
@@ -29,7 +35,7 @@ class ConversationService {
     })
 
     if (existingConversation) {
-      throw ApiError.badRequest('Conversation already exists')
+      throw ApiError.badRequest(CONVERSATION_EXIST)
     }
 
     return await Conversation.create({
@@ -58,9 +64,7 @@ class ConversationService {
     })
 
     if (!conversation) {
-      throw new Error(
-        "bad request: conversation doesn't exist or you don't have permission to delete it"
-      )
+      throw ApiError.badRequest(CONVERSATION_NOT_EXIST)
     }
 
     return await Conversation.destroy({
@@ -79,7 +83,7 @@ class ConversationService {
     })
 
     if (!conversation) {
-      throw ApiError.notFound('Conversation not found')
+      throw ApiError.notFound(CONVERSATION_NOT_FOUND)
     }
 
     return conversation.interlocutor

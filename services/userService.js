@@ -6,6 +6,10 @@ const mailService = require('./mailService')
 const tokenService = require('./tokenService')
 const UserDto = require('../dto/userDto')
 const ProfileService = require('./profileService')
+const {
+  USER_NONEXISTENT,
+  PASSWORD_MISMATCH,
+} = require('../constants/errorMessages')
 
 class UserService {
   async generateToken(user) {
@@ -47,11 +51,11 @@ class UserService {
   async login(email, password) {
     const user = await User.findOne({ where: { email } })
     if (!user) {
-      throw ApiError.badRequest('User does not exist')
+      throw ApiError.badRequest(USER_NONEXISTENT)
     }
     const isPassEquals = await bcrypt.compare(password, user.password)
     if (!isPassEquals) {
-      throw ApiError.badRequest('User does not exist')
+      throw ApiError.badRequest(PASSWORD_MISMATCH)
     }
 
     return this.generateToken(user)
@@ -77,7 +81,7 @@ class UserService {
   async activate(activationLink) {
     const user = await User.findOne({ where: { activationLink } })
     if (!user) {
-      throw new ApiError.badRequest('user does not exist')
+      throw new ApiError.badRequest(USER_NONEXISTENT)
     }
     user.isActivated = true
     await user.save()

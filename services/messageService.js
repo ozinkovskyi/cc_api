@@ -1,5 +1,7 @@
 const { Message, Conversation } = require('../db/models/entities')
 const sequelize = require('../db/config')
+const ApiError = require('../error/ApiError')
+const { CONVERSATION_NOT_FOUND } = require('../constants/errorMessages')
 class MessageService {
   async getOne(id, user_id, conversation_id) {
     return Message.findOne({
@@ -60,9 +62,7 @@ class MessageService {
     })
 
     if (!conversation) {
-      throw new Error(
-        "bad request: conversation doesn't exist or you don't have permission to delete it"
-      )
+      throw ApiError.notFound(CONVERSATION_NOT_FOUND)
     }
 
     return await Message.destroy({

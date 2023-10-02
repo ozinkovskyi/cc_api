@@ -1,6 +1,8 @@
 const { Profile } = require('../db/models/entities')
 const ApiError = require('../error/ApiError')
 const ProfileDto = require('../dto/profileDto')
+const { PROFILE_NOT_FOUND } = require('../constants/errorMessages')
+const { PROFILE_DELETE } = require('../constants/successMessages')
 
 class ProfileService {
   /**
@@ -46,7 +48,7 @@ class ProfileService {
     try {
       const profile = await Profile.findOne({ where: { user_id } })
       if (!profile) {
-        throw ApiError.notFound('Profile not found')
+        throw ApiError.notFound(PROFILE_NOT_FOUND)
       }
 
       await profile.update(data)
@@ -67,11 +69,11 @@ class ProfileService {
       const profile = await Profile.findOne({ where: { user_id } })
 
       if (!profile) {
-        throw ApiError.notFound('Profile not found')
+        throw ApiError.notFound(PROFILE_NOT_FOUND)
       }
 
       await profile.destroy()
-      return 'Profile successfully deleted'
+      return PROFILE_DELETE
     } catch (error) {
       console.error('Error during profile deletion:', error)
       throw ApiError.internal('Failed to delete the profile')

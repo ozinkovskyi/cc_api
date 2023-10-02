@@ -1,5 +1,6 @@
 const ApiError = require('../error/ApiError')
 const logger = require('../utils/logger')
+const { UNEXPECTED_ERROR } = require('../constants/errorMessages')
 
 module.exports = function (err, req, res, next) {
   if (res.headersSent) {
@@ -14,5 +15,5 @@ module.exports = function (err, req, res, next) {
       .json({ message: err.message, errors: err.errors })
   }
 
-  return res.status(500).json({ message: 'Unexpected error' })
+  return res.status(500).json({ message: UNEXPECTED_ERROR })
 }

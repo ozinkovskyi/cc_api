@@ -1,0 +1,8 @@
+module.exports = {
+  OLD_PASSWORD_VALID: 'Old password is valid.',
+  PASSWORD_UPDATED: 'Password updated successfully.',
+  LOGGED_OUT: 'Logged out successfully.',
+  CONVERSATION_DELETE: 'Conversation deleted successfully.',
+  MESSAGE_DELETE: 'Message deleted successfully.',
+  PROFILE_DELETE: 'Profile successfully deleted',
+}

@@ -1,4 +1,5 @@
 const ProfileService = require('../services/profileService')
+const { PROFILE_DELETE } = require('../constants/successMessages')
 
 class ProfileController {
   async create(req, res, next) {
@@ -42,7 +43,7 @@ class ProfileController {
     try {
       const { user_id } = req.params
       await ProfileService.deleteProfile(user_id)
-      return res.json({ message: 'Profile successfully deleted' })
+      return res.json({ message: PROFILE_DELETE })
     } catch (e) {
       next(e)
     }

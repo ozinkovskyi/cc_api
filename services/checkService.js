@@ -1,4 +1,5 @@
 const { OpenAIApi, Configuration } = require('openai')
+const { NAME_NOT_EXIST } = require('../constants/errorMessages')
 
 const configuration = new Configuration({
   organization: process.env.OPENAI_ORGANIZATION_ID,
@@ -6,7 +7,7 @@ const configuration = new Configuration({
 })
 
 class CheckService {
-  constructor(error = 'Name does not exist.') {
+  constructor(error = NAME_NOT_EXIST) {
     this.error = error
   }
   async _getOpenAIResponse(messages = []) {
@@ -30,9 +31,7 @@ class CheckService {
         content: `Provide information about "${name}" (${description}).If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. If the name doesn't match any known figure or character, reply with '${this.error}'.always return according to the format if there are no errors`,
       },
     ]
-    const test = await this._getOpenAIResponse(params)
-    console.log(test, '<<<')
-    return test
+    return await this._getOpenAIResponse(params)
   }
 }
 

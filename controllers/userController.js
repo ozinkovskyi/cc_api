@@ -1,13 +1,15 @@
 const ApiError = require('../error/ApiError')
 const UserService = require('../services/userService')
 const { validationResult } = require('express-validator')
+const { LOGGED_OUT } = require('../constants/successMessages')
+const { VALIDATION_ERR } = require('../constants/errorMessages')
 
 class UserController {
   async registration(req, res, next) {
     try {
       const errors = validationResult(req)
       if (!errors.isEmpty()) {
-        return next(ApiError.badRequest('validation error', errors.array()))
+        return next(ApiError.badRequest(VALIDATION_ERR, errors.array()))
       }
 
       const { email, password } = req.body
@@ -42,7 +44,7 @@ class UserController {
       const { refreshToken } = req.cookies
       await UserService.logout(refreshToken)
       res.clearCookie('refreshToken')
-      return res.status(200).send({ message: 'Logged out successfully.' })
+      return res.status(200).send({ message: LOGGED_OUT })
     } catch (e) {
       next(e)
     }

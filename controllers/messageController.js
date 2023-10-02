@@ -1,4 +1,5 @@
 const MessageService = require('../services/messageService')
+const { MESSAGE_DELETE } = require('../constants/successMessages')
 
 class MessageController {
   async create(req, res, next) {
@@ -34,7 +35,7 @@ class MessageController {
       const { id: user_id } = req.user
       const { id, conversation_id } = req.body
       await MessageService.delete(id, user_id, conversation_id)
-      return res.json({ message: 'Message deleted successfully' })
+      return res.json({ message: MESSAGE_DELETE })
     } catch (e) {
       next(e)
     }
