@@ -1,4 +1,6 @@
 const nodemailer = require('nodemailer')
+const { promises: fs } = require('fs')
+const path = require('path')
 
 class MailService {
   constructor() {
@@ -13,15 +15,27 @@ class MailService {
     })
   }
 
+  async getEmailTemplate(to, link) {
+    const templatePath = path.join(
+      __dirname,
+      '../templates/registrationEmail.html'
+    )
+
+    let template = await fs.readFile(templatePath, 'utf-8')
+
+    template = template.replace('{{email}}', to)
+    template = template.replace('{{link}}', link)
+
+    return template
+  }
+
   async sendActivationMail(to, link) {
-    const html = `<div><a href='${link}'>click to confirm your account</a></div>`
-    const hostname = process.env.HOSTNAME
-    const PORT = process.env.PORT
+    const html = await this.getEmailTemplate(to, link)
 
     await this.transporter.sendMail({
       from: process.env.SMTP_USER,
       to,
-      subject: `Server running at http://${hostname}:${PORT}/`,
+      subject: `Be > Closer — Confirm your account`,
       text: '',
       html,
     })
