@@ -53,8 +53,8 @@ class UserController {
   async activate(req, res, next) {
     try {
       const activationLink = req.params.link
-      await UserService.activate(activationLink)
-      return res.redirect(process.env.CLIENT_URL)
+      const data = await UserService.activate(activationLink)
+      return res.json(data)
     } catch (e) {
       next(e)
     }

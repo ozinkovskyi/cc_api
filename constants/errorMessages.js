@@ -12,4 +12,6 @@ module.exports = {
     "Conversation doesn't exist or you don't have permission to delete it",
   PROFILE_NOT_FOUND: 'Profile not found.',
   PAGE_NOT_FOUND: 'Page not found',
+  INVALID_LINK: 'Activation link is either expired or has already been used.',
+  SUCCESSFULLY_ACTIVATED_ACCOUNT: 'Account successfully activated!',
 }

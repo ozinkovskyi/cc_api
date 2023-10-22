@@ -8,7 +8,9 @@ const UserDto = require('../dto/userDto')
 const ProfileService = require('./profileService')
 const {
   USER_NONEXISTENT,
+  INVALID_LINK,
   PASSWORD_MISMATCH,
+  SUCCESSFULLY_ACTIVATED_ACCOUNT,
 } = require('../constants/errorMessages')
 
 class UserService {
@@ -77,10 +79,12 @@ class UserService {
   async activate(activationLink) {
     const user = await User.findOne({ where: { activationLink } })
     if (!user) {
-      throw new ApiError.badRequest(USER_NONEXISTENT)
+      throw ApiError.badRequest(INVALID_LINK)
     }
+    user.activationLink = ''
     user.isActivated = true
     await user.save()
+    return { message: SUCCESSFULLY_ACTIVATED_ACCOUNT }
   }
 }
 
