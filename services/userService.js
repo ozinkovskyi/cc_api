@@ -81,6 +81,7 @@ class UserService {
     if (!user) {
       throw ApiError.badRequest(INVALID_LINK)
     }
+
     user.activationLink = ''
     user.isActivated = true
     await user.save()
