@@ -20,6 +20,7 @@ env:
     HOSTNAME: /cc_api/$NODE_ENV/HOSTNAME
     PORT: /cc_api/$NODE_ENV/PORT
     JWT_RESET_PASSWORD_KEY: /cc_api/$NODE_ENV/JWT_RESET_PASSWORD_KEY
+    TEST: /cc_api/$NODE_ENV/TEST
 phases:
   install:
     runtime-versions:
