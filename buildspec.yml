@@ -12,6 +12,7 @@ env:
     SMTP_HOST: /cc_api/$NODE_ENV/SMTP_HOST
     JWT_REFRESH_KEY: /cc_api/$NODE_ENV/JWT_REFRESH_KEY
     JWT_ACCESS_KEY: /cc_api/$NODE_ENV/JWT_ACCESS_KEY
+    JWT_RESET_PASSWORD_KEY: /cc_api/$NODE_ENV/JWT_RESET_PASSWORD_KEY
     DB_PORT: /cc_api/$NODE_ENV/DB_PORT
     DB_HOST: /cc_api/$NODE_ENV/DB_HOST
     DB_USER: /cc_api/$NODE_ENV/DB_USER
@@ -19,8 +20,6 @@ env:
     DB_NAME: /cc_api/$NODE_ENV/DB_NAME
     HOSTNAME: /cc_api/$NODE_ENV/HOSTNAME
     PORT: /cc_api/$NODE_ENV/PORT
-    JWT_RESET_PASSWORD_KEY: /cc_api/$NODE_ENV/JWT_RESET_PASSWORD_KEY
-    TEST: /cc_api/$NODE_ENV/TEST
 phases:
   install:
     runtime-versions:
