@@ -17,6 +17,12 @@ class TokenService {
     }
   }
 
+  generatePasswordResetToken(id) {
+    return jwt.sign({ id }, process.env.JWT_RESET_PASSWORD_KEY, {
+      expiresIn: '1h',
+    })
+  }
+
   validateAccessToken(token) {
     try {
       return jwt.verify(token, process.env.JWT_ACCESS_KEY)
@@ -24,9 +30,18 @@ class TokenService {
       return null
     }
   }
+
   validateRefreshToken(token) {
     try {
       return jwt.verify(token, process.env.JWT_REFRESH_KEY)
+    } catch (e) {
+      return null
+    }
+  }
+
+  validatePasswordResetToken(token) {
+    try {
+      return jwt.verify(token, process.env.JWT_RESET_PASSWORD_KEY)
     } catch (e) {
       return null
     }

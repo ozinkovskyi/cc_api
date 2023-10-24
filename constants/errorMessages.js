@@ -13,5 +13,7 @@ module.exports = {
   PROFILE_NOT_FOUND: 'Profile not found.',
   PAGE_NOT_FOUND: 'Page not found',
   INVALID_LINK: 'Activation link is either expired or has already been used.',
-  SUCCESSFULLY_ACTIVATED_ACCOUNT: 'Account successfully activated!',
+  EMAIL_DOESNT_EXIST: 'Email does not exist',
+  EMAIL_NOT_ASSOCIATED_WITH_USER: 'Email not associated with any user',
+  INCORRECT_PASSWORD: 'Incorrect password',
 }

@@ -4,14 +4,18 @@ const bcrypt = require('bcrypt')
 const uuid = require('uuid')
 const mailService = require('./mailService')
 const tokenService = require('./tokenService')
+const ResetToken = require('../db/models/entities/ResetToken')
 const UserDto = require('../dto/userDto')
 const ProfileService = require('./profileService')
 const {
-  USER_NONEXISTENT,
   INVALID_LINK,
-  PASSWORD_MISMATCH,
-  SUCCESSFULLY_ACTIVATED_ACCOUNT,
+  USER_NONEXISTENT,
+  INCORRECT_PASSWORD,
 } = require('../constants/errorMessages')
+const {
+  SUCCESSFULLY_ACTIVATED_ACCOUNT,
+} = require('../constants/successMessages')
+const logger = require('../utils/logger')
 
 class UserService {
   async generateToken(user) {
@@ -53,7 +57,7 @@ class UserService {
     }
     const isPassEquals = await bcrypt.compare(password, user.password)
     if (!isPassEquals) {
-      throw ApiError.badRequest(PASSWORD_MISMATCH)
+      throw ApiError.badRequest(INCORRECT_PASSWORD)
     }
 
     return this.generateToken(user)
@@ -86,6 +90,57 @@ class UserService {
     user.isActivated = true
     await user.save()
     return { message: SUCCESSFULLY_ACTIVATED_ACCOUNT }
+  }
+
+  async findUserByEmail(email) {
+    return await User.findOne({ where: { email } })
+  }
+
+  async sendPasswordResetMail(email) {
+    const user = await this.findUserByEmail(email)
+    if (!user) {
+      throw ApiError.badRequest(USER_NONEXISTENT)
+    }
+
+    const resetToken = tokenService.generatePasswordResetToken({ id: user.id })
+
+    await ResetToken.create({
+      user_id: user.id,
+      token: resetToken,
+      expiresAt: new Date(Date.now() + 3600000),
+    })
+
+    await mailService.sendResetPasswordMail(email, resetToken)
+
+    logger.info(`Password reset initiated for email: ${email}`)
+  }
+
+  async resetPassword(token, newPassword) {
+    const resetToken = await ResetToken.findOne({
+      where: { token },
+    })
+
+    if (!resetToken) {
+      throw ApiError.badRequest('Invalid or expired password reset token.')
+    }
+
+    if (new Date() > resetToken.expiresAt) {
+      throw ApiError.badRequest('Password reset token has expired.')
+    }
+
+    const user = await User.findByPk(resetToken.user_id)
+    if (!user) {
+      throw ApiError.badRequest('User not found.')
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10)
+    user.password = hashedPassword
+
+    await user.save()
+    await resetToken.destroy()
+
+    logger.info(`Password reset for user ID: ${user.id}`)
+    return { isChangedPass: true, message: 'Password reset successfully!' }
   }
 }
 

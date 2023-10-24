@@ -1,7 +1,7 @@
 const ApiError = require('../error/ApiError')
 const UserService = require('../services/userService')
 const { validationResult } = require('express-validator')
-const { LOGGED_OUT } = require('../constants/successMessages')
+const { LOGGED_OUT, EMAIL_EXIST } = require('../constants/successMessages')
 const { VALIDATION_ERR } = require('../constants/errorMessages')
 
 class UserController {
@@ -20,7 +20,6 @@ class UserController {
       })
       return res.json(userData)
     } catch (e) {
-      console.log(e)
       next(e)
     }
   }
@@ -69,6 +68,32 @@ class UserController {
         httpOnly: true,
       })
       return res.json(userData)
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async sendResetPasswordMail(req, res, next) {
+    try {
+      const { email } = req.query
+
+      await UserService.sendPasswordResetMail(email)
+      return res.status(200).json({ isExist: true, message: EMAIL_EXIST })
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async resetPassword(req, res, next) {
+    try {
+      const { token, newPassword } = req.body
+
+      if (!token || !newPassword) {
+        return next(ApiError.badRequest('Token and newPassword are required'))
+      }
+
+      const response = await UserService.resetPassword(token, newPassword)
+      return res.status(200).json(response)
     } catch (e) {
       next(e)
     }

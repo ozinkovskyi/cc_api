@@ -7,15 +7,17 @@ const {
   validatePassword,
 } = require('../middleware/validationMiddleware')
 
+router.get('/refresh', authMiddleware, userController.refresh)
+router.get('/activate/:link', userController.activate)
+router.get('/recovery', validateEmail, userController.sendResetPasswordMail)
+router.post('/login', validateEmail, validatePassword, userController.login)
+router.post('/logout', authMiddleware, userController.logout)
+router.post('/reset', validatePassword, userController.resetPassword)
 router.post(
   '/registration',
   validateEmail,
   validatePassword,
   userController.registration
 )
-router.post('/login', validateEmail, validatePassword, userController.login)
-router.get('/activate/:link', userController.activate)
-router.post('/logout', authMiddleware, userController.logout)
-router.get('/refresh', authMiddleware, userController.refresh)
 
 module.exports = router
