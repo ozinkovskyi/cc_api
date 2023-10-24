@@ -1,6 +1,7 @@
 require('dotenv').config()
 
 //TODO:: add different envs when it will be necessary [ development | test | production ]
+//
 const config = {
   development: {
     database: process.env.DB_NAME,
