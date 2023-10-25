@@ -7,6 +7,7 @@ const {
   validatePassword,
 } = require('../middleware/validationMiddleware')
 
+router.delete('/', authMiddleware, userController.deleteUser)
 router.get('/refresh', authMiddleware, userController.refresh)
 router.get('/activate/:link', userController.activate)
 router.get('/recovery', validateEmail, userController.sendResetPasswordMail)

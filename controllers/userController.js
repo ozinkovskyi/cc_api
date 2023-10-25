@@ -1,8 +1,16 @@
 const ApiError = require('../error/ApiError')
 const UserService = require('../services/userService')
 const { validationResult } = require('express-validator')
-const { LOGGED_OUT, EMAIL_EXIST } = require('../constants/successMessages')
-const { VALIDATION_ERR } = require('../constants/errorMessages')
+const {
+  LOGGED_OUT,
+  EMAIL_EXIST,
+  SUCCESSFULLY_DELETED_ACCOUNT,
+} = require('../constants/successMessages')
+const {
+  VALIDATION_ERR,
+  USER_ID_REQUIRED,
+  REFRESH_TOKEN_MISSING,
+} = require('../constants/errorMessages')
 
 class UserController {
   async registration(req, res, next) {
@@ -94,6 +102,30 @@ class UserController {
 
       const response = await UserService.resetPassword(token, newPassword)
       return res.status(200).json(response)
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async deleteUser(req, res, next) {
+    try {
+      const { refreshToken } = req.cookies
+
+      if (!refreshToken) {
+        return next(ApiError.badRequest(REFRESH_TOKEN_MISSING))
+      }
+      const userId = req.user.id
+
+      if (!userId) {
+        return next(ApiError.badRequest(USER_ID_REQUIRED))
+      }
+
+      await UserService.deleteUser(userId, refreshToken)
+      res.clearCookie('refreshToken')
+
+      return res
+        .status(200)
+        .json({ isDeleted: true, message: SUCCESSFULLY_DELETED_ACCOUNT })
     } catch (e) {
       next(e)
     }

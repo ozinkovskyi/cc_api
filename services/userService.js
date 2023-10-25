@@ -142,6 +142,21 @@ class UserService {
     logger.info(`Password reset for user ID: ${user.id}`)
     return { isChangedPass: true, message: 'Password reset successfully!' }
   }
+
+  async deleteUser(userId, refreshToken) {
+    const user = await User.findByPk(userId)
+
+    if (!user) {
+      throw ApiError.badRequest(USER_NONEXISTENT)
+    }
+
+    await ResetToken.destroy({ where: { user_id: userId } })
+    await ProfileService.deleteProfile(userId)
+    await tokenService.removeToken(refreshToken)
+    await user.destroy()
+
+    logger.info(`User with ID: ${userId} was deleted`)
+  }
 }
 
 module.exports = new UserService()

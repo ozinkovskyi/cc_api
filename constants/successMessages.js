@@ -6,5 +6,6 @@ module.exports = {
   MESSAGE_DELETE: 'Message deleted successfully.',
   PROFILE_DELETE: 'Profile successfully deleted',
   SUCCESSFULLY_ACTIVATED_ACCOUNT: 'Account successfully activated!',
+  SUCCESSFULLY_DELETED_ACCOUNT: 'User deleted successfully!',
   EMAIL_EXIST: 'Email exists',
 }

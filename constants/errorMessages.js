@@ -4,6 +4,8 @@ module.exports = {
   USER_NONEXISTENT: 'User does not exist',
   UNEXPECTED_ERROR: 'Unexpected error',
   USER_UNAUTHORIZED: 'User is not authorized',
+  USER_ID_REQUIRED: 'User id is required',
+  REFRESH_TOKEN_MISSING: 'Refresh token is missing or undefined',
   NAME_NOT_EXIST: 'Name does not exist.',
   VALIDATION_ERR: 'Validation error',
   CONVERSATION_EXIST: 'Conversation already exists.',
