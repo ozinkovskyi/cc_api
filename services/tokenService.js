@@ -1,6 +1,12 @@
 const jwt = require('jsonwebtoken')
 const { Token } = require('../db/models/entities')
+const { OAuth2Client } = require('google-auth-library')
 
+const client = new OAuth2Client(
+  process.env.GOOGLE_CLOUD_CLIEND_ID,
+  process.env.GOOGLE_CLOUD_CLIEND_SECRET,
+  process.env.GOOGLE_CLOUD_CLIEND_REDIRECT_URI
+)
 class TokenService {
   generateTokens(payload) {
     const accessToken = jwt.sign(payload, process.env.JWT_ACCESS_KEY, {
@@ -74,6 +80,26 @@ class TokenService {
         refreshToken,
       },
     })
+  }
+
+  async getGoogleTokens(code) {
+    const { tokens } = await client.getToken(code)
+    return tokens
+  }
+
+  async verifyGoogleToken(idToken) {
+    const ticket = await client.verifyIdToken({
+      idToken,
+      audience: process.env.GOOGLE_CLOUD_CLIEND_ID,
+    })
+
+    const { email, name, picture, sub } = ticket.getPayload()
+    return {
+      email,
+      name,
+      picture,
+      userId: sub,
+    }
   }
 }
 

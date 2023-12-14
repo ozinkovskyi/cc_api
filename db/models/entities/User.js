@@ -8,7 +8,7 @@ const User = sequelize.define('user', {
     primaryKey: true,
   },
   email: { type: DataTypes.STRING, unique: true },
-  password: { type: DataTypes.STRING },
+  password: { type: DataTypes.STRING, allowNull: true },
   hint: { type: DataTypes.STRING, allowNull: true },
   isActivated: { type: DataTypes.BOOLEAN, defaultValue: false },
   activationLink: { type: DataTypes.STRING },

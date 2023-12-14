@@ -11,6 +11,7 @@ const {
   INVALID_LINK,
   USER_NONEXISTENT,
   INCORRECT_PASSWORD,
+  GOOGLE_AUTH_FAILED,
 } = require('../constants/errorMessages')
 const {
   SUCCESSFULLY_ACTIVATED_ACCOUNT,
@@ -58,6 +59,40 @@ class UserService {
     const isPassEquals = await bcrypt.compare(password, user.password)
     if (!isPassEquals) {
       throw ApiError.badRequest(INCORRECT_PASSWORD)
+    }
+
+    return this.generateToken(user)
+  }
+
+  async loginGoogle(payload) {
+    const { id_token } = await tokenService.getGoogleTokens(payload.code)
+    const { email, name, picture } = await tokenService.verifyGoogleToken(
+      id_token
+    )
+
+    if (!email) {
+      throw ApiError.badRequest(GOOGLE_AUTH_FAILED)
+    }
+
+    let user = await User.findOne({ where: { email } })
+
+    if (!user) {
+      const activationLink = uuid.v4()
+
+      user = await User.create({
+        email,
+        password: null,
+        activationLink,
+      })
+
+      await ProfileService.create({
+        user_id: user.id,
+        avatar: picture,
+        username: name,
+        bio: '',
+      })
+
+      await mailService.sendActivationMail(email, `activate/${activationLink}`)
     }
 
     return this.generateToken(user)

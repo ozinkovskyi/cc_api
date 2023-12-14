@@ -18,4 +18,6 @@ module.exports = {
   EMAIL_DOESNT_EXIST: 'Email does not exist',
   EMAIL_NOT_ASSOCIATED_WITH_USER: 'Email not associated with any user',
   INCORRECT_PASSWORD: 'Incorrect password',
+  GOOGLE_AUTH_FAILED:
+    'Authentication Failed: Unable to sign in with Google at this time. Please try again later or use an alternative sign-in method.',
 }

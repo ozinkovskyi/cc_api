@@ -12,11 +12,10 @@ const cookieParser = require('cookie-parser')
 
 const hostname = process.env.HOSTNAME
 const PORT = process.env.PORT
-
 const app = express()
 
 // add when you run locally: 'http://localhost:3000'
-const whitelist = [ process.env.CLIENT_URL]
+const whitelist = [process.env.CLIENT_URL]
 
 const corsOptions = {
   credentials: true,
