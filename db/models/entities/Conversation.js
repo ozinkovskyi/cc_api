@@ -20,6 +20,11 @@ const Conversation = sequelize.define('conversation', {
       this.setDataValue('interlocutor', value)
     },
   },
+  isPinned: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false,
+  },
   latestMessage: {
     type: DataTypes.JSONB,
     allowNull: true,

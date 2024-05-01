@@ -57,6 +57,31 @@ class ConversationController {
       next(e)
     }
   }
+
+  async togglePin(req, res, next) {
+    try {
+      const { id, prevId } = req.body
+      const user_id = req.user.id
+
+      if (prevId) {
+        const prevPinnedConversation =
+          await ConversationService._getConversationById(id, user_id)
+        prevPinnedConversation.isPinned = false
+      }
+
+      const conversation = await ConversationService._getConversationById(
+        id,
+        user_id
+      )
+
+      conversation.isPinned = true
+      await conversation.save()
+
+      return res.status(200).json(conversation)
+    } catch (e) {
+      next(e)
+    }
+  }
 }
 
 module.exports = new ConversationController()

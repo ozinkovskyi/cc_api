@@ -88,6 +88,20 @@ class ConversationService {
 
     return conversation.interlocutor
   }
+
+  async _getConversationById(id, user_id) {
+    const conversation = await Conversation.findOne({
+      where: {
+        id,
+        user_id,
+      },
+    })
+
+    if (!conversation) {
+      throw ApiError.notFound(CONVERSATION_NOT_FOUND)
+    }
+    return conversation
+  }
 }
 
 module.exports = new ConversationService()
