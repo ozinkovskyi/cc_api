@@ -65,7 +65,7 @@ class ConversationController {
 
       if (prevId) {
         const prevPinnedConversation =
-          await ConversationService._getConversationById(id, user_id)
+          await ConversationService._getConversationById(prevId, user_id)
         prevPinnedConversation.isPinned = false
         await prevPinnedConversation.save()
       }
