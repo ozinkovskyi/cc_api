@@ -78,7 +78,14 @@ class ConversationController {
       conversation.isPinned = true
       await conversation.save()
 
-      return res.status(200).json(conversation)
+      const conversations = await ConversationService.getAllConversations(
+        user_id
+      )
+
+      return res.status(200).json({
+        pinnedConversation: conversation,
+        list: conversations,
+      })
     } catch (e) {
       next(e)
     }
