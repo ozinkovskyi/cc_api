@@ -58,7 +58,7 @@ class ConversationController {
     }
   }
 
-  async togglePin(req, res, next) {
+  async pinConversation(req, res, next) {
     try {
       const { id, prevId } = req.body
       const user_id = req.user.id
@@ -84,6 +84,31 @@ class ConversationController {
 
       return res.status(200).json({
         pinnedConversation: conversation,
+        list: conversations,
+      })
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async unpinConversation(req, res, next) {
+    try {
+      const { id } = req.body
+      const user_id = req.user.id
+
+      const conversation = await ConversationService._getConversationById(
+        id,
+        user_id
+      )
+
+      conversation.isPinned = false
+      await conversation.save()
+
+      const conversations = await ConversationService.getAllConversations(
+        user_id
+      )
+
+      return res.status(200).json({
         list: conversations,
       })
     } catch (e) {

@@ -6,6 +6,7 @@ router.post('/', ConversationController.create)
 router.get('/', ConversationController.getAll)
 router.delete('/', ConversationController.delete)
 router.get('/options', ConversationController.getOptions)
-router.put('/pin', ConversationController.togglePin)
+router.put('/pin', ConversationController.pinConversation)
+router.put('/unpin', ConversationController.unpinConversation)
 
 module.exports = router
