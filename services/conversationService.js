@@ -7,6 +7,7 @@ const {
   CONVERSATION_NOT_EXIST,
   CONVERSATION_NOT_FOUND,
 } = require('../constants/errorMessages')
+const { literal } = require('sequelize')
 class ConversationService {
   constructor(error = NAME_NOT_EXIST) {
     this.error = error
@@ -52,6 +53,16 @@ class ConversationService {
       where: {
         user_id,
       },
+      order: [
+        ['isPinned', 'DESC'],
+        [
+          literal(
+            `CASE WHEN "conversation"."latestMessage"->>'createdAt' IS NULL OR "conversation"."latestMessage"->>'createdAt' = '' THEN 1 ELSE 0 END`
+          ),
+          'ASC',
+        ],
+        [literal(`"conversation"."latestMessage"->>'createdAt'`), 'DESC'],
+      ],
     })
   }
 
