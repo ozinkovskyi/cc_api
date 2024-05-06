@@ -1,6 +1,10 @@
 const ConversationService = require('../services/conversationService')
 const { NAME_NOT_EXIST } = require('../constants/errorMessages')
-const { CONVERSATION_DELETE } = require('../constants/successMessages')
+const {
+  CONVERSATION_DELETE,
+  CONVERSATIONS_DELETE,
+} = require('../constants/successMessages')
+const sequelize = require('../db/config')
 
 class ConversationController {
   constructor(error = NAME_NOT_EXIST) {
@@ -58,36 +62,50 @@ class ConversationController {
     }
   }
 
+  async deleteMultiple(req, res, next) {
+    try {
+      const { id: user_id } = req.user
+      const { conversationIds } = req.body
+      await ConversationService.deleteMultiple(conversationIds, user_id)
+      return res.json({ message: CONVERSATIONS_DELETE })
+    } catch (e) {
+      next(e)
+    }
+  }
+
   async pinConversation(req, res, next) {
+    const t = await sequelize.transaction()
     try {
       const { id, prevId } = req.body
       const user_id = req.user.id
 
       if (prevId) {
         const prevPinnedConversation =
-          await ConversationService._getConversationById(prevId, user_id)
+          await ConversationService._getConversationById(prevId, user_id, t)
         prevPinnedConversation.isPinned = false
-        await prevPinnedConversation.save()
+        await prevPinnedConversation.save({ transaction: t })
       }
 
       const conversation = await ConversationService._getConversationById(
         id,
-        user_id
+        user_id,
+        t
       )
-
       conversation.isPinned = true
-      await conversation.save()
+      await conversation.save({ transaction: t })
+
+      await t.commit()
 
       const conversations = await ConversationService.getAllConversations(
         user_id
       )
-
       return res.status(200).json({
         pinnedConversation: conversation,
         list: conversations,
       })
-    } catch (e) {
-      next(e)
+    } catch (error) {
+      await t.rollback()
+      next(error)
     }
   }
 

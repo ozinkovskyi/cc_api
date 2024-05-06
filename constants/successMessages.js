@@ -3,6 +3,7 @@ module.exports = {
   PASSWORD_UPDATED: 'Password updated successfully.',
   LOGGED_OUT: 'Logged out successfully.',
   CONVERSATION_DELETE: 'Conversation deleted successfully.',
+  CONVERSATIONS_DELETE: 'Conversations deleted successfully.',
   MESSAGE_DELETE: 'Message deleted successfully.',
   PROFILE_DELETE: 'Profile successfully deleted',
   SUCCESSFULLY_ACTIVATED_ACCOUNT: 'Account successfully activated!',

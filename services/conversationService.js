@@ -1,3 +1,5 @@
+const { literal, Op } = require('sequelize')
+const sequelize = require('../db/config')
 const { Conversation } = require('../db/models/entities')
 const ApiError = require('../error/ApiError')
 const CheckService = require('./checkService')
@@ -7,7 +9,8 @@ const {
   CONVERSATION_NOT_EXIST,
   CONVERSATION_NOT_FOUND,
 } = require('../constants/errorMessages')
-const { literal } = require('sequelize')
+
+
 class ConversationService {
   constructor(error = NAME_NOT_EXIST) {
     this.error = error
@@ -86,6 +89,43 @@ class ConversationService {
     })
   }
 
+  async deleteMultiple(conversationIds, user_id) {
+    const t = await sequelize.transaction()
+
+    try {
+      const conversations = await Conversation.findAll({
+        where: {
+          id: {
+            [Op.in]: conversationIds,
+          },
+          user_id,
+        },
+        transaction: t,
+      })
+
+      if (conversations.length !== conversationIds.length) {
+        throw ApiError.badRequest(CONVERSATION_NOT_EXIST)
+      }
+
+      const deleteCount = await Conversation.destroy({
+        where: {
+          id: {
+            [Op.in]: conversationIds,
+          },
+          user_id,
+        },
+        transaction: t,
+      })
+
+      await t.commit()
+
+      return deleteCount
+    } catch (error) {
+      await t.rollback()
+      throw error
+    }
+  }
+
   async _getInterlocutor(id) {
     const conversation = await Conversation.findOne({
       where: {
@@ -100,12 +140,13 @@ class ConversationService {
     return conversation.interlocutor
   }
 
-  async _getConversationById(id, user_id) {
+  async _getConversationById(id, user_id, transaction = null) {
     const conversation = await Conversation.findOne({
       where: {
         id,
         user_id,
       },
+      transaction,
     })
 
     if (!conversation) {
