@@ -7,14 +7,21 @@ const {
 class LikedController {
   async create(req, res, next) {
     try {
-      const { conversation_id, message_id, interlocutor_name, text } = req.body
+      const {
+        conversation_id,
+        message_id,
+        interlocutor_name,
+        text,
+        messageCreatedAt,
+      } = req.body
       const user_id = req.user.id
       const response = await LikedService.create(
         user_id,
         conversation_id,
         message_id,
         interlocutor_name,
-        text
+        text,
+        messageCreatedAt
       )
       return res.json(response)
     } catch (e) {
