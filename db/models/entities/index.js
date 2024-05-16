@@ -46,7 +46,7 @@ const models = {
   Report,
   ReportArchive,
   ResetToken,
-  LikedMessage
+  LikedMessage,
 }
 
 module.exports = models

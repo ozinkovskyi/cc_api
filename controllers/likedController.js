@@ -1,0 +1,58 @@
+const LikedService = require('../services/likedService')
+const {
+  LIKED_MESSAGE_DELETE,
+  CONVERSATIONS_DELETE,
+} = require('../constants/successMessages')
+
+class LikedController {
+  async create(req, res, next) {
+    try {
+      const { conversation_id, message_id, interlocutor_name, text } = req.body
+      const user_id = req.user.id
+      const response = await LikedService.create(
+        user_id,
+        conversation_id,
+        message_id,
+        interlocutor_name,
+        text
+      )
+      return res.json(response)
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async get(req, res, next) {
+    try {
+      const { id: user_id } = req.user
+      const likedMessages = await LikedService.getAll(user_id)
+      return res.json(likedMessages)
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async delete(req, res, next) {
+    try {
+      const { id: user_id } = req.user
+      const { id } = req.body
+      await LikedService.delete(id, user_id)
+      return res.json({ message: LIKED_MESSAGE_DELETE })
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async deleteMultiple(req, res, next) {
+    try {
+      const { id: user_id } = req.user
+      const { messageIds } = req.body
+      await LikedService.deleteMultiple(messageIds, user_id)
+      return res.json({ message: CONVERSATIONS_DELETE })
+    } catch (e) {
+      next(e)
+    }
+  }
+}
+
+module.exports = new LikedController()

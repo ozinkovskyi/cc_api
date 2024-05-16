@@ -10,7 +10,6 @@ const {
   CONVERSATION_NOT_FOUND,
 } = require('../constants/errorMessages')
 
-
 class ConversationService {
   constructor(error = NAME_NOT_EXIST) {
     this.error = error

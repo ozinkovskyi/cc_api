@@ -2,6 +2,7 @@ const { Message, Conversation } = require('../db/models/entities')
 const sequelize = require('../db/config')
 const ApiError = require('../error/ApiError')
 const { CONVERSATION_NOT_FOUND } = require('../constants/errorMessages')
+
 class MessageService {
   async getOne(id, user_id, conversation_id) {
     return Message.findOne({
@@ -53,7 +54,7 @@ class MessageService {
   }
 
   async delete(id, user_id, conversation_id) {
-    const conversation = await Message.findOne({
+    const message = await Message.findOne({
       where: {
         id,
         user_id,
@@ -61,16 +62,39 @@ class MessageService {
       },
     })
 
-    if (!conversation) {
+    if (!message) {
       throw ApiError.notFound(CONVERSATION_NOT_FOUND)
     }
 
-    return await Message.destroy({
-      where: {
-        id,
-        user_id,
-        conversation_id,
-      },
+    await sequelize.transaction(async (transaction) => {
+      await Message.destroy({
+        where: {
+          id,
+          user_id,
+          conversation_id,
+        },
+        transaction,
+      })
+
+      const latestMessage = await Message.findOne({
+        where: {
+          conversation_id,
+        },
+        order: [['createdAt', 'DESC']],
+        transaction,
+      })
+
+      await Conversation.update(
+        {
+          latestMessage: latestMessage ? latestMessage.dataValues : '',
+        },
+        {
+          where: {
+            id: conversation_id,
+          },
+          transaction,
+        }
+      )
     })
   }
 }
