@@ -6,6 +6,7 @@ const Message = require('./Message')
 const Report = require('./Report')
 const ReportArchive = require('./ReportArchive')
 const ResetToken = require('./ResetToken')
+const LikedMessage = require('./LikedMessage')
 
 User.hasOne(Profile, { foreignKey: 'user_id', as: 'profile' })
 User.hasOne(Token, { foreignKey: 'user_id', as: 'token' })
@@ -20,6 +21,15 @@ Message.belongsTo(User, { foreignKey: 'user_id' })
 
 Conversation.hasMany(Message, { foreignKey: 'conversation_id', as: 'messages' })
 Message.belongsTo(Conversation, { foreignKey: 'conversation_id' })
+
+User.hasMany(LikedMessage, { foreignKey: 'user_id', as: 'likedMessages' })
+LikedMessage.belongsTo(User, { foreignKey: 'user_id' })
+
+LikedMessage.belongsTo(Message, {
+  foreignKey: 'message_id',
+  as: 'likedMessage',
+})
+Message.hasMany(LikedMessage, { foreignKey: 'message_id', as: 'likedMessages' })
 
 Report.hasOne(ReportArchive, { foreignKey: 'report_id', as: 'report_archive' })
 ReportArchive.belongsTo(Report, { foreignKey: 'report_id' })
@@ -36,6 +46,7 @@ const models = {
   Report,
   ReportArchive,
   ResetToken,
+  LikedMessage
 }
 
 module.exports = models
