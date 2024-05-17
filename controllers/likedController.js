@@ -43,8 +43,8 @@ class LikedController {
   async delete(req, res, next) {
     try {
       const { id: user_id } = req.user
-      const { id } = req.body
-      await LikedService.delete(id, user_id)
+      const { messageId } = req.body
+      await LikedService.delete(messageId, user_id)
       return res.json({ message: LIKED_MESSAGE_DELETE })
     } catch (e) {
       next(e)
