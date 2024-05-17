@@ -22,16 +22,16 @@ class LikedService {
     user_id,
     conversation_id,
     message_id,
-    messageCreatedAt,
     interlocutor_name,
+    messageCreatedAt,
     text
   ) {
     return await LikedMessage.create({
       user_id,
       conversation_id,
       message_id,
-      messageCreatedAt,
       interlocutor_name,
+      messageCreatedAt,
       text,
     })
   }

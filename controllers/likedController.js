@@ -11,8 +11,8 @@ class LikedController {
         conversation_id,
         message_id,
         interlocutor_name,
-        text,
         messageCreatedAt,
+        text,
       } = req.body
       const user_id = req.user.id
       const response = await LikedService.create(
@@ -20,8 +20,8 @@ class LikedController {
         conversation_id,
         message_id,
         interlocutor_name,
-        text,
-        messageCreatedAt
+        messageCreatedAt,
+        text
       )
       return res.json(response)
     } catch (e) {
@@ -32,6 +32,7 @@ class LikedController {
   async get(req, res, next) {
     try {
       const { id: user_id } = req.user
+      console.log(req.user, 'req.user<<<')
       const likedMessages = await LikedService.getAll(user_id)
       return res.json(likedMessages)
     } catch (e) {

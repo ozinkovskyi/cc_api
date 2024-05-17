@@ -26,6 +26,7 @@ const LikedMessage = sequelize.define(
       },
     },
     interlocutor_name: { type: DataTypes.STRING, allowNull: false },
+    text: { type: DataTypes.TEXT },
     messageCreatedAt: {
       type: DataTypes.DATE,
       allowNull: false,
