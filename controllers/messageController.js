@@ -35,7 +35,10 @@ class MessageController {
       const { id: user_id } = req.user
       const { id, conversation_id } = req.body
       await MessageService.delete(id, user_id, conversation_id)
-      return res.json({ message: MESSAGE_DELETE })
+      return res.json({
+        messageId: id,
+        message: MESSAGE_DELETE,
+      })
     } catch (e) {
       next(e)
     }
