@@ -179,18 +179,28 @@ class UserService {
   }
 
   async deleteUser(userId, refreshToken) {
-    const user = await User.findByPk(userId)
+    try {
+      const user = await User.findByPk(userId)
 
-    if (!user) {
-      throw ApiError.badRequest(USER_NONEXISTENT)
+      if (!user) {
+        throw ApiError.badRequest(USER_NONEXISTENT)
+      }
+
+      await ProfileService.deleteProfile(userId)
+      logger.info(`Profile for user ID: ${userId} deletion attempted`)
+
+      await ResetToken.destroy({ where: { user_id: userId } })
+      logger.info(`Reset tokens for user ID: ${userId} were deleted`)
+
+      await tokenService.removeToken(refreshToken)
+      logger.info(`Refresh token for user ID: ${userId} was removed`)
+
+      await user.destroy()
+      logger.info(`User with ID: ${userId} was deleted`)
+    } catch (error) {
+      logger.error(`Error deleting user with ID: ${userId}: ${error.message}`)
+      throw error
     }
-
-    await ResetToken.destroy({ where: { user_id: userId } })
-    await ProfileService.deleteProfile(userId)
-    await tokenService.removeToken(refreshToken)
-    await user.destroy()
-
-    logger.info(`User with ID: ${userId} was deleted`)
   }
 }
 
