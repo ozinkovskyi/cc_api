@@ -12,6 +12,7 @@ const {
   USER_NONEXISTENT,
   INCORRECT_PASSWORD,
   GOOGLE_AUTH_FAILED,
+  USER_EXIST,
 } = require('../constants/errorMessages')
 const {
   SUCCESSFULLY_ACTIVATED_ACCOUNT,
@@ -32,7 +33,7 @@ class UserService {
   async registration(email, password) {
     const existingUser = await User.findOne({ where: { email } })
     if (existingUser) {
-      throw ApiError.badRequest(`User with this ${email} already exists`)
+      throw ApiError.badRequest(`${USER_EXIST}: ${email}`)
     }
     const hashedPass = await bcrypt.hash(password, 10)
     const activationLink = uuid.v4()
@@ -54,11 +55,11 @@ class UserService {
   async login(email, password) {
     const user = await User.findOne({ where: { email } })
     if (!user) {
-      throw ApiError.badRequest(USER_NONEXISTENT)
+      throw ApiError.notFound(USER_NONEXISTENT)
     }
     const isPassEquals = await bcrypt.compare(password, user.password)
     if (!isPassEquals) {
-      throw ApiError.badRequest(INCORRECT_PASSWORD)
+      throw ApiError.unauthorizedError(INCORRECT_PASSWORD)
     }
 
     return this.generateToken(user)

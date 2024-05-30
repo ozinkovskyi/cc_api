@@ -2,6 +2,7 @@ module.exports = {
   INCORRECT_OLD_PASSWORD: 'Incorrect old password',
   USER_NOT_FOUND: 'User not found',
   USER_NONEXISTENT: 'User does not exist',
+  USER_EXIST: 'User already exist',
   UNEXPECTED_ERROR: 'Unexpected error',
   USER_UNAUTHORIZED: 'User is not authorized',
   USER_ID_REQUIRED: 'User id is required',
