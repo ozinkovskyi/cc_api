@@ -63,6 +63,7 @@ class UserController {
   async loginApple(req, res, next) {
     try {
       const { payload } = req.body
+      console.log(req.body, '<<<<<<<req.body')
       const userData = await UserService.loginApple(payload)
       res.cookie('refreshToken', userData.refreshToken, {
         maxAge: 30 * 24 * 60 * 60 * 1000,
