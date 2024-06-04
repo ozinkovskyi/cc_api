@@ -137,7 +137,12 @@ class UserService {
         bio: '',
       })
 
-      await mailService.sendActivationMail(email, `activate/${activationLink}`)
+      if (email) {
+        await mailService.sendActivationMail(
+          email,
+          `activate/${activationLink}`
+        )
+      }
     }
 
     return this.generateToken(user)
