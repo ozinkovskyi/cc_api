@@ -105,7 +105,7 @@ class UserService {
 
     const decodedToken = await tokenService.verifyAppleToken(identityToken)
     console.log(decodedToken, 'decoded token<<<<<<<<<<<<<<<<<')
-    const { email, givenName, familyName, sub:appleUserId } = decodedToken
+    const { email, givenName, familyName, sub: appleUserId } = decodedToken
     console.log(
       email,
       givenName,
@@ -127,7 +127,7 @@ class UserService {
         email,
         password: null,
         activationLink,
-        appleUserId
+        appleUserId,
       })
 
       await ProfileService.create({
