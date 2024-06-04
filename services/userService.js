@@ -100,9 +100,7 @@ class UserService {
     return this.generateToken(user)
   }
 
-  async loginApple(payload) {
-    const { identityToken } = payload
-
+  async loginApple(identityToken) {
     const decodedToken = await tokenService.verifyAppleToken(identityToken)
     console.log(decodedToken, 'decoded token<<<<<<<<<<<<<<<<<')
     const { email, givenName, familyName, sub: appleUserId } = decodedToken
