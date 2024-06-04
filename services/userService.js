@@ -100,7 +100,7 @@ class UserService {
     return this.generateToken(user)
   }
 
-  async loginApple(identityToken, { givenName = '', familyName = '' }) {
+  async loginApple(identityToken, { givenName, familyName }) {
     const { email, sub: appleUserId } = await tokenService.verifyAppleToken(
       identityToken
     )
@@ -124,7 +124,7 @@ class UserService {
       await ProfileService.create({
         user_id: user.id,
         avatar: '',
-        username: `${givenName} ${familyName}`,
+        username: `${givenName ?? ''} ${familyName ?? ''}`.trim(),
         bio: '',
       })
 
