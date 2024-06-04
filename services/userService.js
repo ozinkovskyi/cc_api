@@ -13,6 +13,7 @@ const {
   INCORRECT_PASSWORD,
   GOOGLE_AUTH_FAILED,
   USER_EXIST,
+  APPLE_AUTH_FAILED,
 } = require('../constants/errorMessages')
 const {
   SUCCESSFULLY_ACTIVATED_ACCOUNT,
@@ -90,6 +91,49 @@ class UserService {
         user_id: user.id,
         avatar: picture,
         username: name,
+        bio: '',
+      })
+
+      await mailService.sendActivationMail(email, `activate/${activationLink}`)
+    }
+
+    return this.generateToken(user)
+  }
+
+  async loginApple(payload) {
+    const { identityToken } = payload
+
+    const decodedToken = await tokenService.verifyAppleToken(identityToken)
+    console.log(decodedToken, 'decoded token<<<<<<<<<<<<<<<<<')
+    const { email, givenName, familyName, sub:appleUserId } = decodedToken
+    console.log(
+      email,
+      givenName,
+      familyName,
+      appleUserId,
+      'sub email, givenName, familyName<<<<'
+    )
+
+    if (!appleUserId) {
+      throw ApiError.badRequest(APPLE_AUTH_FAILED)
+    }
+
+    let user = await User.findOne({ where: { appleUserId } })
+
+    if (!user) {
+      const activationLink = uuid.v4()
+
+      user = await User.create({
+        email,
+        password: null,
+        activationLink,
+        appleUserId
+      })
+
+      await ProfileService.create({
+        user_id: user.id,
+        avatar: '',
+        username: `${givenName} ${familyName}`,
         bio: '',
       })
 

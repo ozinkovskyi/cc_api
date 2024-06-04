@@ -1,12 +1,17 @@
 const jwt = require('jsonwebtoken')
 const { Token } = require('../db/models/entities')
 const { OAuth2Client } = require('google-auth-library')
+const appleSignin = require('apple-signin-auth')
+const ApiError = require('../error/ApiError')
+const { INVALID_APPLE_ID_TOKEN } = require('../constants/errorMessages')
 
 const client = new OAuth2Client(
   process.env.GOOGLE_CLOUD_CLIEND_ID,
   process.env.GOOGLE_CLOUD_CLIEND_SECRET,
   process.env.GOOGLE_CLOUD_CLIEND_REDIRECT_URI
 )
+
+const BUNDLE_ID = process.env.BUNDLE_APPLE_ID
 class TokenService {
   generateTokens(payload) {
     const accessToken = jwt.sign(payload, process.env.JWT_ACCESS_KEY, {
@@ -99,6 +104,17 @@ class TokenService {
       name,
       picture,
       userId: sub,
+    }
+  }
+
+  async verifyAppleToken(idToken) {
+    try {
+      return await appleSignin.verifyIdToken(idToken, {
+        audience: BUNDLE_ID,
+        ignoreExpiration: true,
+      })
+    } catch (e) {
+      throw ApiError.badRequest(INVALID_APPLE_ID_TOKEN, [...e])
     }
   }
 }

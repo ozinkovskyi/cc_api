@@ -21,4 +21,6 @@ module.exports = {
   INCORRECT_PASSWORD: 'Incorrect password',
   GOOGLE_AUTH_FAILED:
     'Authentication Failed: Unable to sign in with Google at this time. Please try again later or use an alternative sign-in method.',
+  APPLE_AUTH_FAILED: 'Apple authentication failed',
+  INVALID_APPLE_ID_TOKEN: 'Invalid Apple ID token',
 }
