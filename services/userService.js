@@ -100,16 +100,9 @@ class UserService {
     return this.generateToken(user)
   }
 
-  async loginApple(identityToken) {
-    const decodedToken = await tokenService.verifyAppleToken(identityToken)
-    console.log(decodedToken, 'decoded token<<<<<<<<<<<<<<<<<')
-    const { email, givenName, familyName, sub: appleUserId } = decodedToken
-    console.log(
-      email,
-      givenName,
-      familyName,
-      appleUserId,
-      'sub email, givenName, familyName<<<<'
+  async loginApple(identityToken, { givenName = '', familyName = '' }) {
+    const { email, sub: appleUserId } = await tokenService.verifyAppleToken(
+      identityToken
     )
 
     if (!appleUserId) {
