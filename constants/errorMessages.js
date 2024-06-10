@@ -7,7 +7,8 @@ module.exports = {
   USER_UNAUTHORIZED: 'User is not authorized',
   USER_ID_REQUIRED: 'User id is required',
   REFRESH_TOKEN_MISSING: 'Refresh token is missing or undefined',
-  NAME_NOT_EXIST: 'Name does not exist.',
+  NAME_NOT_EXIST:
+    'Name does not exist. Please try again with a different description.',
   VALIDATION_ERR: 'Validation error',
   CONVERSATION_EXIST: 'Conversation already exists.',
   CONVERSATION_NOT_FOUND: 'Conversation not found.',
