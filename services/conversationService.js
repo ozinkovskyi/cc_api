@@ -26,6 +26,14 @@ class ConversationService {
     return checkedOptions
   }
 
+  async getPreferenceOptions(preference) {
+    const checkedOptions = await CheckService.checkPreferenceOptions(preference)
+    if (checkedOptions === this.error) {
+      throw ApiError.badRequest(this.error)
+    }
+    return checkedOptions
+  }
+
   async create(user_id, interlocutor) {
     const { id, name } = interlocutor
 

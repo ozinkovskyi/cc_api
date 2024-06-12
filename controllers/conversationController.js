@@ -5,6 +5,7 @@ const {
   CONVERSATIONS_DELETE,
 } = require('../constants/successMessages')
 const sequelize = require('../db/config')
+const ProfileService = require('../services/profileService')
 
 class ConversationController {
   constructor(error = NAME_NOT_EXIST) {
@@ -16,6 +17,22 @@ class ConversationController {
       const optionsString = await ConversationService.getOptionsForName(
         name,
         description
+      )
+      const parsedOptions = JSON.parse(optionsString)
+      return res.json(parsedOptions)
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async getPreferenceOptions(req, res, next) {
+    try {
+      const { preference } = req.query
+      const user_id = req.user.id
+
+      await ProfileService.update(user_id, { preference })
+      const optionsString = await ConversationService.getPreferenceOptions(
+        preference
       )
       const parsedOptions = JSON.parse(optionsString)
       return res.json(parsedOptions)

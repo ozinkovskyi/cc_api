@@ -33,6 +33,25 @@ class CheckService {
     ]
     return await this._getOpenAIResponse(params)
   }
+
+  async checkPreferenceOptions(preference) {
+    const format =
+      '[{ "name": "Name", "description": "shortDescriptionInFewWords1", "id": "uniqueId1" }, { "name": "Name", "description": "shortDescriptionInFewWords2", "id": "uniqueId1" }, ...]'
+
+    const params = [
+      {
+        role: 'system',
+        content: `Provide three options for each of the interests: ${preference.join(
+          ', '
+        )}. If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, 
+        return the data strictly as a JSON object in the format: ${format}.
+         If the name doesn't match any known figure or character, reply with '${
+           this.error
+         }'.always return according to the format if there are no errors`,
+      },
+    ]
+    return await this._getOpenAIResponse(params)
+  }
 }
 
 module.exports = new CheckService()

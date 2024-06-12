@@ -1,5 +1,5 @@
-const sequelize = require('../../config');
-const { DataTypes } = require('sequelize');
+const sequelize = require('../../config')
+const { DataTypes } = require('sequelize')
 
 const Profile = sequelize.define('profile', {
   user_id: { type: DataTypes.UUID, allowNull: false },
@@ -23,6 +23,6 @@ const Profile = sequelize.define('profile', {
     allowNull: true,
     defaultValue: [],
   },
-});
+})
 
-module.exports = Profile;
+module.exports = Profile
