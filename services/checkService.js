@@ -35,8 +35,29 @@ class CheckService {
   }
 
   async checkPreferenceOptions(preference) {
-    const format =
+    const format2 =
       '[{ "name": "Name", "description": "shortDescriptionInFewWords1", "id": "uniqueId1" }, { "name": "Name", "description": "shortDescriptionInFewWords2", "id": "uniqueId1" }, ...]'
+
+    const format = `[
+        {
+          "interest": "interest name",
+          "options": [
+            {
+              "name": "name1",
+              "description": "description1"
+            },
+            {
+              "name": "name2",
+              "description": "description2"
+            },
+            {
+              "name": "name3",
+              "description": "description3"
+            }
+          ]
+        },
+        ...
+      ]`
 
     const params = [
       {
