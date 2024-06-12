@@ -35,12 +35,7 @@ class ConversationController {
         preference
       )
       const parsedOptions = JSON.parse(optionsString)
-      const formattedOptions = parsedOptions.preference
-        .map((pref) => pref.options)
-        .reduce((acc, val) => acc.concat(val), [])
-      console.log(parsedOptions, '<<<parsedOptions')
-      console.log(formattedOptions, '<<<formattedOptions')
-      return res.json(formattedOptions)
+      return res.json(parsedOptions)
     } catch (e) {
       next(e)
     }
