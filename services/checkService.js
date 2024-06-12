@@ -41,7 +41,7 @@ class CheckService {
     const params = [
       {
         role: 'system',
-        content: `Provide three options for each of the interests: ${preference.join(
+        content: `Provide three different options for each of the interests: ${preference.join(
           ', '
         )}. If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, 
         return the data strictly as a JSON object in the format: ${format}.
