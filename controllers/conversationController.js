@@ -35,9 +35,9 @@ class ConversationController {
         preference
       )
       const parsedOptions = JSON.parse(optionsString)
-      const formattedOptions = parsedOptions.preference.flatMap(
-        (pref) => pref.options
-      )
+      const formattedOptions = parsedOptions.preference
+        .map((pref) => pref.options)
+        .reduce((acc, val) => acc.concat(val), [])
 
       return res.json(formattedOptions)
     } catch (e) {
