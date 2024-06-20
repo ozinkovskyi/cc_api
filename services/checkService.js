@@ -41,14 +41,17 @@ class CheckService {
           "options": [
             {
               "name": "name1",
+              "id": "unique_id1",
               "description": "description1"
             },
             {
               "name": "name2",
+              "id": "unique_id2",
               "description": "description2"
             },
             {
               "name": "name3",
+              "id": "unique_id3",
               "description": "description3"
             }
           ]
