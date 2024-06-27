@@ -31,9 +31,14 @@ const corsOptions = {
       callback(new Error('Not allowed by CORS'))
     }
   },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], // allowed HTTP methods
+  allowedHeaders: ['Content-Type', 'Authorization'], // allowed headers
+  preflightContinue: false,
+  optionsSuccessStatus: 204,
 }
 
 app.use(cors(corsOptions))
+app.options('*', cors(corsOptions))
 app.use(cookieParser())
 app.use(express.json())
 // app.use(express.static())
