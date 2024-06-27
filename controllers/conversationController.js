@@ -13,11 +13,11 @@ class ConversationController {
   }
   async getOptions(req, res, next) {
     try {
-      const { name, description = '', lngCode = 'en' } = req.query
+      const { name, description = '', userLanguage = 'English' } = req.query
       const optionsString = await ConversationService.getOptionsForName(
         name,
         description,
-        lngCode
+        userLanguage
       )
       const parsedOptions = JSON.parse(optionsString)
       return res.json(parsedOptions)
@@ -28,13 +28,13 @@ class ConversationController {
 
   async getPreferenceOptions(req, res, next) {
     try {
-      const { preference, lngCode = 'en' } = req.query
+      const { preference, userLanguage = 'English' } = req.query
       const user_id = req.user.id
 
       await ProfileService.update(user_id, { preference })
       const optionsString = await ConversationService.getPreferenceOptions(
         preference,
-        lngCode
+        userLanguage
       )
       const parsedOptions = JSON.parse(optionsString)
       return res.json(parsedOptions)
