@@ -15,10 +15,11 @@ class ConversationService {
     this.error = error
   }
 
-  async getOptionsForName(name, description) {
+  async getOptionsForName(name, description, userLanguage) {
     const checkedOptions = await CheckService.checkExistingOptions(
       name,
-      description
+      description,
+      userLanguage
     )
     if (checkedOptions === this.error) {
       throw ApiError.badRequest(this.error)
@@ -26,8 +27,11 @@ class ConversationService {
     return checkedOptions
   }
 
-  async getPreferenceOptions(preference) {
-    const checkedOptions = await CheckService.checkPreferenceOptions(preference)
+  async getPreferenceOptions(preference, userLanguage) {
+    const checkedOptions = await CheckService.checkPreferenceOptions(
+      preference,
+      userLanguage
+    )
     if (checkedOptions === this.error) {
       throw ApiError.badRequest(this.error)
     }
