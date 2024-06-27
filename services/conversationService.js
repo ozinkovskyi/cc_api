@@ -16,7 +16,6 @@ class ConversationService {
   }
 
   async getOptionsForName(name, description, userLanguage) {
-    console.log(userLanguage, 'userLanguage<<<!!!!!!!!getOptionsForName')
     const checkedOptions = await CheckService.checkExistingOptions(
       name,
       description,

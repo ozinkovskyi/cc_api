@@ -28,14 +28,13 @@ class CheckService {
     const params = [
       {
         role: 'system',
-        content: `Provide information about "${name}" (${description}).If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. Always use English for "name" and ${userLanguage} for description. If the name doesn't match any known figure or character, reply with '${this.error}'.always return according to the format if there are no errors`,
+        content: `Provide information about "${name}" (${description}).If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. Please, always use English for "name" and ${userLanguage} for "description". If the name doesn't match any known figure or character, reply with '${this.error}'.always return according to the format if there are no errors`,
       },
     ]
     return await this._getOpenAIResponse(params)
   }
 
   async checkPreferenceOptions(preference, userLanguage = 'English') {
-    console.log(userLanguage, 'userLanguage<<<!!!!!!!!checkPreferenceOptions')
     const format = `[
         {
           "interest": "interest name",
