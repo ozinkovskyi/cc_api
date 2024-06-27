@@ -35,6 +35,7 @@ class CheckService {
   }
 
   async checkPreferenceOptions(preference, userLanguage = 'English') {
+    console.log(userLanguage, 'userLanguage<<<!!!!!!!!checkPreferenceOptions')
     const format = `[
         {
           "interest": "interest name",
