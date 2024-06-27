@@ -23,8 +23,8 @@ class CheckService {
   }
 
   async checkExistingOptions(name, description, userLanguage = 'English') {
-    console.log(userLanguage, 'userLanguage<<')
-    const format = `[{ "name": "Name", "description": "shortDescriptionInFewWords1 using ${userLanguage}", "id": "uniqueId1" }, { "name": "Name", "description": "shortDescriptionInFewWords2 using ${userLanguage}", "id": "uniqueId1" }, ...]`
+    const format =
+      '[{ "name": "Name", "description": "shortDescriptionInFewWords1", "id": "uniqueId1" }, { "name": "Name", "description": "shortDescriptionInFewWords2", "id": "uniqueId1" }, ...]'
 
     const params = [
       {
