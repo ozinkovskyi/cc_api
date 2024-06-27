@@ -21,20 +21,20 @@ class CheckService {
     return response.data.choices[0].message.content
   }
 
-  async checkExistingOptions(name, description, userLanguage = 'en') {
+  async checkExistingOptions(name, description, lngCode = 'en') {
     const format =
       '[{ "name": "Name", "description": "shortDescriptionInFewWords1", "id": "uniqueId1" }, { "name": "Name", "description": "shortDescriptionInFewWords2", "id": "uniqueId1" }, ...]'
 
     const params = [
       {
         role: 'system',
-        content: `Provide information about "${name}" (${description}).If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. Always use English for "name" and ${userLanguage} for description. If the name doesn't match any known figure or character, reply with '${this.error}'.always return according to the format if there are no errors`,
+        content: `Provide information about "${name}" (${description}).If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. Always use English for "name" and ${lngCode} for description. If the name doesn't match any known figure or character, reply with '${this.error}'.always return according to the format if there are no errors`,
       },
     ]
     return await this._getOpenAIResponse(params)
   }
 
-  async checkPreferenceOptions(preference, userLanguage = 'en') {
+  async checkPreferenceOptions(preference, lngCode = 'en') {
     const format = `[
         {
           "interest": "interest name",
@@ -64,7 +64,7 @@ class CheckService {
         role: 'system',
         content: `Provide three different options for each of the interests: ${preference.join(
           ', '
-        )}. Always use English for "name" and ${userLanguage} for description. If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, 
+        )}. Always use English for "name" and ${lngCode} for description. If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, 
         return the data strictly as a JSON object in the format: ${format}.
          If the name doesn't match any known figure or character, reply with '${
            this.error
