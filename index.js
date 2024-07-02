@@ -14,7 +14,7 @@ const hostname = process.env.HOSTNAME
 const PORT = process.env.PORT
 const app = express()
 
-// add when you run locally: 'http://localhost:3000', 'exp://192.168.1.146:8081',
+// add when you run locally: 'http://localhost:3000', 'exp://192.168.1.146:8081', //
 
 const whitelist = [
   'http://192.168.1.146:8081',
