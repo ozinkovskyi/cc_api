@@ -19,7 +19,6 @@ const {
   SUCCESSFULLY_ACTIVATED_ACCOUNT,
 } = require('../constants/successMessages')
 const logger = require('../utils/logger')
-const ProfileDto = require('../dto/profileDto')
 
 class UserService {
   async generateToken(user) {
