@@ -1,4 +1,4 @@
-const { User } = require('../db/models/entities')
+const { User, Profile } = require('../db/models/entities')
 const ApiError = require('../error/ApiError')
 const bcrypt = require('bcrypt')
 const uuid = require('uuid')
@@ -19,6 +19,7 @@ const {
   SUCCESSFULLY_ACTIVATED_ACCOUNT,
 } = require('../constants/successMessages')
 const logger = require('../utils/logger')
+const ProfileDto = require('../dto/profileDto')
 
 class UserService {
   async generateToken(user) {
@@ -28,6 +29,21 @@ class UserService {
     return {
       ...tokens,
       user: userDto,
+    }
+  }
+
+  async findUserById(user_id) {
+    try {
+      const user = await User.findOne({ where: { user_id } })
+
+      if (user) {
+        return new UserDto(user)
+      }
+
+      return user
+    } catch (error) {
+      console.error('Error during finding user by ID:', error)
+      throw ApiError.internal('Failed to retrieve the user by ID')
     }
   }
 

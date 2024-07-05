@@ -11,6 +11,7 @@ const {
   USER_ID_REQUIRED,
   REFRESH_TOKEN_MISSING,
 } = require('../constants/errorMessages')
+const ProfileService = require('../services/profileService')
 
 class UserController {
   async registration(req, res, next) {
@@ -129,6 +130,16 @@ class UserController {
 
       const response = await UserService.resetPassword(token, newPassword)
       return res.status(200).json(response)
+    } catch (e) {
+      next(e)
+    }
+  }
+
+  async getUser(req, res, next) {
+    try {
+      const user_id = req.user.id
+      const user = await UserService.findUserById(user_id)
+      return res.json(user)
     } catch (e) {
       next(e)
     }
