@@ -34,11 +34,11 @@ class UserService {
   async findUserById(user_id) {
     try {
       const user = await User.findOne({ where: { user_id } })
-
-      if (user) {
-        return new UserDto(user)
+      console.log(user, 'user<<<<<<<')
+      if (!user) {
+        throw ApiError.internal('Failed to retrieve the user by ID')
       }
-
+      console.log(new UserDto(user), ' new UserDto(user)<<<')
       return user
     } catch (error) {
       console.error('Error during finding user by ID:', error)
