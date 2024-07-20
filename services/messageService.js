@@ -50,6 +50,7 @@ class MessageService {
         user_id,
         conversation_id,
       },
+      order: [['createdAt', 'ASC']],
     })
   }
 
