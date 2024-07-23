@@ -32,7 +32,6 @@ class LikedController {
   async get(req, res, next) {
     try {
       const { id: user_id } = req.user
-      console.log(req.user, 'req.user<<<')
       const likedMessages = await LikedService.getAll(user_id)
       return res.json(likedMessages)
     } catch (e) {
