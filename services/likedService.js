@@ -40,8 +40,8 @@ class LikedService {
     return await LikedMessage.findAll({
       where: {
         user_id,
-        order: [['createdAt', 'ASC']],
       },
+      order: [['createdAt', 'ASC']],
     })
   }
 

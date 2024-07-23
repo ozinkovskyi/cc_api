@@ -57,7 +57,6 @@ class LikedController {
     try {
       const { id: user_id } = req.user
       const { messageIds } = req.body
-      console.log(messageIds,'messageIds____deleteMultiple_______')
       await LikedService.deleteMultiple(messageIds, user_id)
       return res.json({ message: CONVERSATIONS_DELETE })
     } catch (e) {
