@@ -71,7 +71,7 @@ class InterlocutorService {
     const role = 'assistant'
     let createdMessage = null
 
-    const res = await sequelize.transaction(async (transaction) => {
+    await sequelize.transaction(async (transaction) => {
       createdMessage = await Message.create(
         {
           user_id,
@@ -95,7 +95,7 @@ class InterlocutorService {
       )
     })
 
-    return res
+    return createdMessage
   }
 }
 
