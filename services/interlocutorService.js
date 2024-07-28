@@ -2,6 +2,8 @@ const { Configuration, OpenAIApi } = require('openai')
 const MessageService = require('./messageService')
 const ConversationService = require('./conversationService')
 const TokenCountService = require('./tokenCountService')
+const sequelize = require('../db/config')
+const { Message, Conversation } = require('../db/models/entities')
 
 const configuration = new Configuration({
   organization: process.env.OPENAI_ORGANIZATION_ID,
@@ -67,7 +69,33 @@ class InterlocutorService {
 
     const text = await this._getOpenAIResponse(params)
     const role = 'assistant'
-    return await MessageService.create(user_id, conversation_id, text, role)
+    let createdMessage = null
+
+    const res = await sequelize.transaction(async (transaction) => {
+      createdMessage = await Message.create(
+        {
+          user_id,
+          conversation_id,
+          role,
+          text,
+        },
+        { transaction }
+      )
+
+      await Conversation.update(
+        {
+          latestMessage: createdMessage.dataValues,
+        },
+        {
+          where: {
+            id: conversation_id,
+          },
+          transaction,
+        }
+      )
+    })
+
+    return res
   }
 }
 
