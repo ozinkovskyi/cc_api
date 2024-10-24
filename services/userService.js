@@ -143,7 +143,8 @@ class UserService {
         bio: '',
       })
 
-      if (email) {
+      const isNonAppleEmail = !email.includes('appleid.com')
+      if (email && isNonAppleEmail) {
         await mailService.sendActivationMail(
           email,
           `activate/${activationLink}`
