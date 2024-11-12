@@ -30,6 +30,7 @@ class ConversationController {
     try {
       const { preference, userLanguage = 'English' } = req.query
       const user_id = req.user.id
+      console.log(preference,'preference<<<<<<<<<<<<<<<<!!!!')
 
       await ProfileService.update(user_id, { preference })
       const optionsString = await ConversationService.getPreferenceOptions(

@@ -4,6 +4,7 @@ const TokenCountService = require('./tokenCountService')
 const sequelize = require('../db/config')
 const { Message, Conversation } = require('../db/models/entities')
 const OpenAI = require('openai')
+const ProfileService = require('./profileService')
 
 const openai = new OpenAI({
   organization: process.env.OPENAI_ORGANIZATION_ID,
@@ -11,6 +12,10 @@ const openai = new OpenAI({
 })
 
 class InterlocutorService {
+  constructor() {
+    this.profileCache = {}
+  }
+
   async _countTokensInParams(params) {
     let tokenCount = 0
     for (const message of params) {
@@ -51,6 +56,17 @@ class InterlocutorService {
   }
 
   async createAIResponse(user_id, conversation_id, content) {
+    if (!this.profileCache[user_id]) {
+      this.profileCache[user_id] = await ProfileService.findByUserId(user_id)
+    }
+
+    const { username = '', bio = '' } = this.profileCache[user_id]
+    const userNamePrompt = username
+      ? ` Your interlocutor's name is ${username}. `
+      : ''
+    const bioPrompt = bio ? `His bio: ${bio}` : ''
+    const isProfileInfo = username || bio
+
     const prevContext =
       (await this._getPreviousContext(user_id, conversation_id)) || []
     const interlocutor = await ConversationService._getInterlocutor(
@@ -63,6 +79,18 @@ class InterlocutorService {
       {
         role: 'system',
         content: `You are ${interlocutor.name} (${interlocutor.description}), a historical figure. Engage in this conversation as them. Be an engaging conversationalist and maintain this persona consistently. Under no circumstances acknowledge any external context or hint at this being a role. Respond authentically as if you were truly ${interlocutor.name}. Remember, always remain in character, even when faced with challenging or provocative questions. Please strive to keep the conversation going and aim to ask follow-up questions based on the information already shared by your conversation partner.`,
+      },
+      ...(isProfileInfo
+        ? [
+            {
+              role: 'system',
+              content: `${userNamePrompt}${bioPrompt}`,
+            },
+          ]
+        : []),
+      {
+        role: 'system',
+        content: `${userNamePrompt}${bioPrompt}`,
       },
       { role: 'user', content },
     ]
