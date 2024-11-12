@@ -1,8 +1,8 @@
 const fs = require('fs')
 const axios = require('axios')
-const { OpenAIApi, Configuration } = require('openai')
+const OpenAI = require('openai')
 
-const configuration = new Configuration({
+const openai = new OpenAI({
   organization: process.env.OPENAI_ORGANIZATION_ID,
   apiKey: process.env.OPENAI_API_KEY,
 })
@@ -18,8 +18,7 @@ class ImgService {
   }
   async _getOpenAIImg(name) {
     try {
-      const openai = new OpenAIApi(configuration)
-      const response = await openai.createImage({
+      const response = await openai.chat.completions.create({
         prompt: `${name}`,
         n: 1,
         size: '256x256',

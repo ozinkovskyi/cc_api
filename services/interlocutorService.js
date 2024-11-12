@@ -1,11 +1,11 @@
-const { Configuration, OpenAIApi } = require('openai')
 const MessageService = require('./messageService')
 const ConversationService = require('./conversationService')
 const TokenCountService = require('./tokenCountService')
 const sequelize = require('../db/config')
 const { Message, Conversation } = require('../db/models/entities')
+const OpenAI = require('openai')
 
-const configuration = new Configuration({
+const openai = new OpenAI({
   organization: process.env.OPENAI_ORGANIZATION_ID,
   apiKey: process.env.OPENAI_API_KEY,
 })
@@ -21,8 +21,7 @@ class InterlocutorService {
 
   async _trimContextToTokenLimit(prevContext) {
     let tokenCount = await this._countTokensInParams(prevContext)
-
-    while (tokenCount > 3800 && prevContext.length) {
+    while (tokenCount > 122000 && prevContext.length) {
       // Remove the oldest message
       prevContext.shift()
       // Recount the tokens
@@ -32,14 +31,15 @@ class InterlocutorService {
   }
 
   async _getOpenAIResponse(messages = []) {
-    const openai = new OpenAIApi(configuration)
-    const response = await openai.createChatCompletion({
+    const response = await openai.chat.completions.create({
       model: process.env.OPENAI_MODEL,
       messages,
+      stream: false,
       temperature: 1,
+      // max_completion_tokens: 300, // if you want to limit the response length 100 - smallest, 300 - medium, 1000 - largest
     })
 
-    return response.data.choices[0].message.content
+    return response.choices[0].message.content
   }
 
   async _getPreviousContext(user_id, conversation_id) {

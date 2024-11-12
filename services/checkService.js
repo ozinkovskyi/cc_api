@@ -1,7 +1,7 @@
-const { OpenAIApi, Configuration } = require('openai')
 const { NAME_NOT_EXIST } = require('../constants/errorMessages')
+const OpenAI = require('openai')
 
-const configuration = new Configuration({
+const openai = new OpenAI({
   organization: process.env.OPENAI_ORGANIZATION_ID,
   apiKey: process.env.OPENAI_API_KEY,
 })
@@ -12,14 +12,13 @@ class CheckService {
   }
 
   async _getOpenAIResponse(messages = []) {
-    const openai = new OpenAIApi(configuration)
-    const response = await openai.createChatCompletion({
+    const response = await openai.chat.completions.create({
       model: process.env.OPENAI_MODEL,
       messages,
       temperature: 0,
     })
 
-    return response.data.choices[0].message.content
+    return response.choices[0].message.content
   }
 
   async checkExistingOptions(name, description, userLanguage = 'English') {
