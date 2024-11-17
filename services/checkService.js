@@ -1,4 +1,4 @@
-const { NAME_NOT_EXIST } = require('../constants/errorMessages')
+const { NAME_NOT_EXIST, VIOLATED_ERROR } = require('../constants/errorMessages')
 const OpenAI = require('openai')
 
 const openai = new OpenAI({
@@ -29,6 +29,10 @@ class CheckService {
       {
         role: 'system',
         content: `Provide information about "${name}" (${description}).If the name corresponds to multiple famous or multiple historical figures or multiple popular fictional characters, return the data strictly as a JSON object in the format: ${format}. Please, always use English for "name" and ${userLanguage} for the "description". If the name doesn't match any known figure or character, reply with '${this.error}'.always return according to the format if there are no errors`,
+      },
+      {
+        role: 'system',
+        content: `You are a conversational AI focused on providing safe and constructive information. Avoid individuals known for crimes like murder or sexual violence. If a name matches such a category, reply:'${VIOLATED_ERROR}'`,
       },
     ]
     return await this._getOpenAIResponse(params)

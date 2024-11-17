@@ -5,6 +5,7 @@ const ApiError = require('../error/ApiError')
 const CheckService = require('./checkService')
 const {
   NAME_NOT_EXIST,
+  VIOLATED_ERROR,
   CONVERSATION_EXIST,
   CONVERSATION_NOT_EXIST,
   CONVERSATION_NOT_FOUND,
@@ -23,6 +24,10 @@ class ConversationService {
     )
     if (checkedOptions === this.error) {
       throw ApiError.badRequest(this.error)
+    }
+
+    if (checkedOptions === VIOLATED_ERROR) {
+      throw ApiError.forbidden(VIOLATED_ERROR)
     }
     return checkedOptions
   }

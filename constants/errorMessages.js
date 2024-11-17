@@ -10,6 +10,7 @@ module.exports = {
   NAME_NOT_EXIST:
     'Name does not exist. Please try again with a different description.',
   VALIDATION_ERR: 'Validation error',
+  VIOLATED_ERROR: 'Violated error',
   CONVERSATION_EXIST: 'Conversation already exists.',
   CONVERSATION_NOT_FOUND: 'Conversation not found.',
   CONVERSATION_NOT_EXIST:
