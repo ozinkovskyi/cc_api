@@ -1,6 +1,6 @@
 const {
   NAME_NOT_EXIST,
-  USER_UNAUTHORIZED,
+  USER_UNAUTHORIZED, VIOLATED_ERROR,
 } = require('../constants/errorMessages')
 class ApiError extends Error {
   constructor(status, message, errors = []) {
@@ -20,6 +20,10 @@ class ApiError extends Error {
 
   static nameDoesntExist(message = NAME_NOT_EXIST, errors = []) {
     return new ApiError(400, message, errors)
+  }
+
+  static violatedContent(message = VIOLATED_ERROR, errors = []) {
+    return new ApiError(403, message, errors)
   }
 
   static internal(message, errors = []) {

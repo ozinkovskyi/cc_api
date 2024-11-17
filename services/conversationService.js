@@ -27,7 +27,7 @@ class ConversationService {
     }
 
     if (checkedOptions === VIOLATED_ERROR) {
-      throw ApiError.forbidden(VIOLATED_ERROR)
+      throw ApiError.violatedContent(VIOLATED_ERROR)
     }
     return checkedOptions
   }
