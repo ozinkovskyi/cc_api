@@ -32,7 +32,7 @@ class CheckService {
       },
       {
         role: 'system',
-        content: `It must comply with Apple's requirement 1.1 - Safety - Objectionable Content. Avoid individuals known for crimes like murder or sexual violence. If a name matches such a category, reply:'${VIOLATED_ERROR}'`,
+        content: `It must comply with Apple's requirement 1.1 - Safety - Objectionable Content. Avoid individuals known for crimes like murder or sexual violence real or fictional. If a name matches such a category, reply:'${VIOLATED_ERROR}'`,
       },
     ]
     return await this._getOpenAIResponse(params)
