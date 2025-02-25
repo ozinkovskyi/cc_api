@@ -7,7 +7,6 @@ const OpenAI = require('openai')
 const ProfileService = require('./profileService')
 
 const openai = new OpenAI({
-  organization: process.env.OPENAI_ORGANIZATION_ID,
   apiKey: process.env.OPENAI_API_KEY,
 })
 

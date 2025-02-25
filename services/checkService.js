@@ -2,7 +2,6 @@ const { NAME_NOT_EXIST, VIOLATED_ERROR } = require('../constants/errorMessages')
 const OpenAI = require('openai')
 
 const openai = new OpenAI({
-  organization: process.env.OPENAI_ORGANIZATION_ID,
   apiKey: process.env.OPENAI_API_KEY,
 })
 
