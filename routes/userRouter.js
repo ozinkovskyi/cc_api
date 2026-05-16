@@ -10,6 +10,7 @@ const {
 router.get('/', authMiddleware, userController.getUser)
 router.delete('/', authMiddleware, userController.deleteUser)
 router.get('/refresh', authMiddleware, userController.refresh)
+router.get('/refresh/test', userController.testRefresh)
 router.get('/activate/:link', userController.activate)
 router.get('/recovery', validateEmail, userController.sendResetPasswordMail)
 router.post('/login', validateEmail, validatePassword, userController.login)

@@ -109,6 +109,21 @@ class UserController {
     }
   }
 
+  async testRefresh(req, res, next) {
+    try {
+      const report = await UserService.diagnoseRefresh(req.cookies.refreshToken)
+      if (report.rotated) {
+        res.cookie('refreshToken', report.rotated.refreshToken, {
+          maxAge: 30 * 24 * 60 * 60 * 1000,
+          httpOnly: true,
+        })
+      }
+      return res.json(report)
+    } catch (e) {
+      next(e)
+    }
+  }
+
   async sendResetPasswordMail(req, res, next) {
     try {
       const { email } = req.query

@@ -172,6 +172,37 @@ class UserService {
     return this.generateToken(user)
   }
 
+  async diagnoseRefresh(refreshToken) {
+    const steps = []
+    const step = (name, ok, detail) => {
+      steps.push({ name, ok, ...(detail !== undefined && { detail }) })
+      return ok
+    }
+
+    if (!step('cookie_present', Boolean(refreshToken))) {
+      return { ok: false, failedAt: 'cookie_present', steps }
+    }
+
+    const decoded = tokenService.validateRefreshToken(refreshToken)
+    if (!step('jwt_valid', Boolean(decoded), decoded ? { id: decoded.id, email: decoded.email } : null)) {
+      return { ok: false, failedAt: 'jwt_valid', steps }
+    }
+
+    const tokenRow = await tokenService.findToken(refreshToken)
+    if (!step('token_in_db', Boolean(tokenRow))) {
+      return { ok: false, failedAt: 'token_in_db', steps }
+    }
+
+    const user = await User.findByPk(decoded.id)
+    if (!step('user_exists', Boolean(user), user ? { id: user.id, email: user.email } : null)) {
+      return { ok: false, failedAt: 'user_exists', steps }
+    }
+
+    const rotated = await this.generateToken(user)
+    step('rotated', true)
+    return { ok: true, steps, rotated }
+  }
+
   async activate(activationLink) {
     const user = await User.findOne({ where: { activationLink } })
     if (!user) {
