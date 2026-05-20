@@ -1,0 +1,6 @@
+* @ozinkovskyi
+*.md @ozinkovskyi
+/routes/ @ozinkovskyi
+/controllers/ @ozinkovskyi
+/services/ @ozinkovskyi
+/db/ @ozinkovskyi
